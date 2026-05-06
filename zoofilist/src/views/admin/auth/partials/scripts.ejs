@@ -1,0 +1,47 @@
+<!-- jQuery -->
+<script src="/plugins/jquery/jquery.min.js" nonce="<%= nonce %>"></script>
+
+<!-- Bootstrap 4 -->
+<script src="/plugins/bootstrap/js/bootstrap.bundle.min.js" nonce="<%= nonce %>"></script>
+
+<!-- Toastr -->
+<script src="/plugins/toastr/toastr.min.js" nonce="<%= nonce %>"></script>
+
+<!-- jquery-validation -->
+<script src="/plugins/jquery-validation/jquery.validate.min.js" nonce="<%= nonce %>"></script>
+<script src="/plugins/jquery-validation/additional-methods.min.js" nonce="<%= nonce %>"></script>
+
+<!-- Page custom script -->
+<%- customScripts %>
+    <!-- AdminLTE App -->
+    <script src="/js/adminlte.min2167.js?v=3.2.0" nonce="<%= nonce %>"></script>
+
+    <!-- Page footer script -->
+    <%- footerScripts %>
+        <!-- alert messages -->
+
+        <% if (typeof success !=='undefined' && success.length> 0) { %>
+
+            <script nonce="<%= nonce %>">
+                toastr.success("<%= success[0] %>", "Success");
+            </script>
+            <% } %>
+
+
+
+
+
+                <% if (typeof error !=='undefined' && error.length> 0) {
+
+                    %>
+                    <% error.forEach(function(err) { %>
+                        <script nonce="<%= nonce %>">
+                            // Triggering an error toast notification for each error
+                            toastr.error("<%= err.message %>", "Error", {
+                                closeButton: true,
+                                progressBar: true,
+                                timeOut: 5000,  // How long the toast will stay on screen (in milliseconds)
+                            });
+                        </script>
+                        <% }); %>
+                            <% } %>

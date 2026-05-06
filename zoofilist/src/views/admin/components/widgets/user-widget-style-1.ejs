@@ -1,0 +1,83 @@
+<% const cardClasses=['secondary', 'success' , 'info' , 'warning' ]; %>
+  <% const cardClass=cardClasses[Math.floor(Math.random() * cardClasses.length)]; %>
+    <div class="col-md-4">
+      <!-- Widget: user widget style 1 -->
+      <div class="card card-widget widget-user">
+        <!-- Add the bg color to the header using any of the bg-* classes -->
+        <div class="widget-user-header bg-<%= status === 'active' ? 'success' : 'danger' %>">
+          <div class="d-flex justify-content-between">
+            <div class="flex-1">
+              <h3 class="widget-user-username text-left">
+                <%= title %>
+              </h3>
+              <h5 class="widget-user-desc text-left">
+                <%= subtitle %>
+              </h5>
+              <h5 class="widget-user-desc text-left">
+                <% if (status=='active' ) { %>
+                  <span class="right badge badge-success border">Active</span>
+                  <% } else { %>
+                    <span class="right badge badge-danger border">Inactive</span>
+                    <% } %>
+              </h5>
+
+            </div>
+            <div class="card-tools">
+              <span class="btn btn-tool btn-link text-white" data-toggle="tooltip" data-placement="top" title="Position in the list">
+                #<%= position %>
+              </span>
+              <a href="<%= viewLink %>">
+                <i class="fas fa-eye" style="color:black" data-toggle="tooltip" data-placement="top"
+                  title="Edit the information"></i>
+              </a>
+              <a href="#" class="ajax-modal-btn" data-link="<%= editLink %>">
+                <i class="fas fa-edit" data-toggle="tooltip" data-placement="top" title="Edit the information"></i>
+              </a>
+              <form action="<%= deleteLink %>?_method=DELETE" method="POST" class="data-form">
+                <button type="submit" class="confirm ajax-silent btn icon-delete" title="Destroy the information"
+                  data-toggle="tooltip" data-placement="top">
+                  <i class="fas fa-trash-alt" style="color: red;"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+        <a href="<%= icon %>" target="_blank">
+          <div class="widget-user-image">
+            <img class="img-circle elevation-2 table-avatar" src="<%= icon %>" alt="User Avatar"
+              style="width: 90px; height: 90px;" />
+          </div>
+        </a>
+        <div class="card-footer">
+          <div class="row">
+            <% if (footer && footer.length> 0) { %>
+              <% footer.forEach(item=> { %>
+                <div class="col-sm-<%= 12 / footer.length %> border-right">
+                  <div class="description-block">
+                    <% if (item.link) { %>
+                      <h5 class="description-header">
+                        <a href="<%= item.link %>">
+                          <%= item.value %>
+                        </a>
+                      </h5>
+                      <% } else { %>
+                        <h5 class="description-header">
+                          <%= item.value %>
+                        </h5>
+                        <% } %>
+                          <span class="description-text <%= item.labelClass ? item.labelClass : '' %>">
+                            <%= item.label %>
+                          </span>
+                  </div>
+                </div>
+                <% }) %>
+                  <% } %>
+          </div>
+          <!-- /.row -->
+        </div>
+
+
+      </div>
+      <!-- /.widget-user -->
+    </div>

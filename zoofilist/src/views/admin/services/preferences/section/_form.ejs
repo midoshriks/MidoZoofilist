@@ -1,0 +1,141 @@
+
+    <div class="form-group">
+        <label for="title">Title</label>
+        <input type="text" name="title" value="<%= section ? section.title : '' %>" class="form-control" id="title"
+            placeholder="Enter title">
+    </div>
+    <div class="form-group">
+        <label for="subtitle">Subtitle</label>
+        <input type="text" name="subtitle" value="<%= section ? section.subtitle : '' %>" class="form-control"
+            id="subtitle" placeholder="Enter subtitle">
+    </div>
+    <div class="form-group">
+        <label for="order">Order</label>
+        <input type="number" name="order" value="<%= section ? section.order : '' %>" class="form-control" id="order"
+            placeholder="Enter order">
+    </div>
+    <input type="hidden" name="icon" value="<%= section ? section.icon : '' %>" class="form-control" id="icon"
+        placeholder="Enter icon">
+
+    <div class="form-group">
+        <label for="icon">Select an Icon</label>
+        <div id="icon-picker" style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <i class="fas fa-car icon-option <%= section && section.icon === 'fas fa-car' ? 'selected' : '' %>"
+                data-icon="fas fa-car"></i>
+            <i class="fas fa-cloud icon-option <%= section && section.icon === 'fas fa-cloud' ? 'selected' : '' %>"
+                data-icon="fas fa-cloud"></i>
+            <i class="fas fa-cog icon-option <%= section && section.icon === 'fas fa-cog' ? 'selected' : '' %>"
+                data-icon="fas fa-cog"></i>
+            <i class="fas fa-heart icon-option <%= section && section.icon === 'fas fa-heart' ? 'selected' : '' %>"
+                data-icon="fas fa-heart"></i>
+            <i class="fas fa-home icon-option <%= section && section.icon === 'fas fa-home' ? 'selected' : '' %>"
+                data-icon="fas fa-home"></i>
+            <i class="fas fa-key icon-option <%= section && section.icon === 'fas fa-key' ? 'selected' : '' %>"
+                data-icon="fas fa-key"></i>
+            <i class="fas fa-lock icon-option <%= section && section.icon === 'fas fa-lock' ? 'selected' : '' %>"
+                data-icon="fas fa-lock"></i>
+            <i class="fas fa-music icon-option <%= section && section.icon === 'fas fa-music' ? 'selected' : '' %>"
+                data-icon="fas fa-music"></i>
+            <i class="fas fa-phone icon-option <%= section && section.icon === 'fas fa-phone' ? 'selected' : '' %>"
+                data-icon="fas fa-phone"></i>
+            <i class="fas fa-plane icon-option <%= section && section.icon === 'fas fa-plane' ? 'selected' : '' %>"
+                data-icon="fas fa-plane"></i>
+            <i class="fas fa-star icon-option <%= section && section.icon === 'fas fa-star' ? 'selected' : '' %>"
+                data-icon="fas fa-star"></i>
+            <i class="fas fa-sun icon-option <%= section && section.icon === 'fas fa-sun' ? 'selected' : '' %>"
+                data-icon="fas fa-sun"></i>
+            <i class="fas fa-tree icon-option <%= section && section.icon === 'fas fa-tree' ? 'selected' : '' %>"
+                data-icon="fas fa-tree"></i>
+            <i class="fas fa-user icon-option <%= section && section.icon === 'fas fa-user' ? 'selected' : '' %>"
+                data-icon="fas fa-user"></i>
+            <i class="fas fa-wifi icon-option <%= section && section.icon === 'fas fa-wifi' ? 'selected' : '' %>"
+                data-icon="fas fa-wifi"></i>
+            <i class="fas fa-bell icon-option <%= section && section.icon === 'fas fa-bell' ? 'selected' : '' %>"
+                data-icon="fas fa-bell"></i>
+            <i class="fas fa-book icon-option <%= section && section.icon === 'fas fa-book' ? 'selected' : '' %>"
+                data-icon="fas fa-book"></i>
+            <i class="fas fa-bug icon-option <%= section && section.icon === 'fas fa-bug' ? 'selected' : '' %>"
+                data-icon="fas fa-bug"></i>
+            <i class="fas fa-camera-retro icon-option <%= section && section.icon === 'fas fa-camera-retro' ? 'selected' : '' %>"
+                data-icon="fas fa-camera-retro"></i>
+        </div>
+
+        <button type="button" id="remove-icon" class="btn btn-danger btn-sm mt-2">Remove
+            Icon</button>
+
+    </div>
+    <% const formId=response.singular.replace(" ", "") + '-form'; %>
+
+        <!-- Page specific script -->
+        <script>
+            formId = " <%=formId %>".replace(" ", "");
+            $(function () {
+                initFormValidation('s');
+
+                $("#" + formId).on('submit', function (event) {
+
+                    event.preventDefault(); // Prevent the default submit action
+
+                    // Initialize the form validation before submitting
+                    initFormValidation(formId);
+
+                    // Check if the form is valid
+                    if ($(this).valid()) {
+                        // console.log('Form is valid, submitting...');
+                        this.submit(); // You can also use AJAX to submit the form here
+                    }
+                });
+
+                // Run setupIconPicker right away
+                setupIconPicker();
+            });
+
+            function initFormValidation(formId) {
+                console.log('Form is valid, submitting...');
+                $("#" + formId).validate({
+                    rules: {
+                        title: {
+                            required: true
+                        }
+                    },
+                    messages: {
+                        title: {
+                            required: "The title field is required."
+                        }
+                    },
+                    errorElement: 'span',
+                    errorPlacement: function (error, element) {
+                        error.addClass('invalid-feedback');
+                        element.closest('.form-group').append(error);
+                    },
+                    highlight: function (element) {
+                        $(element).addClass('is-invalid');
+                    },
+                    unhighlight: function (element) {
+                        $(element).removeClass('is-invalid');
+                    }
+                });
+            }
+
+            function setupIconPicker() {
+                const icons = document.querySelectorAll('.icon-option');
+                const selectedIconInput = document.getElementById('icon');
+                const removeBtn = document.getElementById('remove-icon');
+
+                icons.forEach(icon => {
+                    icon.addEventListener('click', () => {
+                        icons.forEach(i => i.classList.remove('selected'));
+                        icon.classList.add('selected');
+                        const iconClass = icon.getAttribute('data-icon');
+                        selectedIconInput.value = iconClass;
+                    });
+                });
+
+                if (removeBtn) {
+                    removeBtn.addEventListener('click', () => {
+                        selectedIconInput.value = '';
+                        icons.forEach(i => i.classList.remove('selected'));
+                    });
+                }
+            }
+        </script>

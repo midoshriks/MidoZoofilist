@@ -1,0 +1,131 @@
+<!-- jQuery -->
+<script src="/plugins/jquery/jquery.min.js" nonce="<%= nonce %>"></script>
+
+<!-- Bootstrap 4 -->
+<script src="/plugins/bootstrap/js/bootstrap.bundle.min.js" nonce="<%= nonce %>"></script>
+
+<!-- jQuery UI 1.11.4 -->
+<script src="/plugins/jquery-ui/jquery-ui.min.js" nonce="<%= nonce %>"></script>
+<!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+<script nonce="<%= nonce %>">
+  $.widget.bridge('uibutton', $.ui.button)
+</script>
+
+
+<!-- DataTables  & Plugins -->
+<script src="/plugins/datatables/jquery.dataTables.min.js" nonce="<%= nonce %>"></script>
+<script src="/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js" nonce="<%= nonce %>"></script>
+<script src="/plugins/datatables-responsive/js/dataTables.responsive.min.js" nonce="<%= nonce %>"></script>
+<script src="/plugins/datatables-responsive/js/responsive.bootstrap4.min.js" nonce="<%= nonce %>"></script>
+<script src="/plugins/datatables-buttons/js/dataTables.buttons.min.js" nonce="<%= nonce %>"></script>
+<script src="/plugins/datatables-buttons/js/buttons.bootstrap4.min.js" nonce="<%= nonce %>"></script>
+<script src="/plugins/jszip/jszip.min.js" nonce="<%= nonce %>"></script>
+<script src="/plugins/pdfmake/pdfmake.min.js" nonce="<%= nonce %>"></script>
+<script src="/plugins/pdfmake/vfs_fonts.js" nonce="<%= nonce %>"></script>
+<script src="/plugins/datatables-buttons/js/buttons.html5.min.js" nonce="<%= nonce %>"></script>
+<script src="/plugins/datatables-buttons/js/buttons.print.min.js" nonce="<%= nonce %>"></script>
+<script src="/plugins/datatables-buttons/js/buttons.colVis.min.js" nonce="<%= nonce %>"></script>
+
+<!-- Summernote -->
+<script src="/plugins/summernote/summernote-bs4.min.js" nonce="<%= nonce %>"></script>
+
+
+<script nonce="<%= nonce %>">
+  $('#myDynamicModal').on('shown.bs.modal', function () {
+    if ($('#summernote').length && !$('#summernote').next('.note-editor').length) {
+      $('#summernote').summernote({
+        height: 300
+      });
+    }
+  });
+</script>
+
+
+
+
+<!-- Select2 -->
+<script src="/plugins/select2/js/select2.full.min.js" nonce="<%= nonce %>"></script>
+<!-- Toastr -->
+<script src="/plugins/toastr/toastr.min.js" nonce="<%= nonce %>"></script>
+<!-- confirm -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.4/jquery-confirm.min.js"
+  nonce="<%= nonce %>"></script>
+
+<!-- Notie JS -->
+<script src="https://cdn.jsdelivr.net/npm/notie@4.3.1/dist/notie.min.js" nonce="<%= nonce %>"></script>
+
+<!-- jquery-validation -->
+<script src="/plugins/jquery-validation/jquery.validate.min.js" nonce="<%= nonce %>"></script>
+<script src="/plugins/jquery-validation/additional-methods.min.js" nonce="<%= nonce %>"></script>
+<!-- Page custom script -->
+<%- customScripts %>
+
+
+
+  <!-- bs-custom-file-input -->
+  <script src="/plugins/bs-custom-file-input/bs-custom-file-input.min.js" nonce="<%= nonce %>"></script>
+
+  <!-- AdminLTE App -->
+  <script src="/js/adminlte.min2167.js?v=3.2.0" nonce="<%= nonce %>"></script>
+
+  <!-- AdminLTE App -->
+  <!-- place don't open and min2167 @mom2en -->
+  <!-- <script src="/js/adminlte2167.js?v=3.2.0" nonce="<%= nonce %>"></script> -->
+  
+
+  <!-- Lottie Player -->
+  <script src="https://cdn.jsdelivr.net/npm/@lottiefiles/lottie-player@latest/dist/lottie-player.js">
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+
+  <!-- AdminLTE for demo purposes -->
+  <script src="/js/demo.js" nonce="<%= nonce %>"></script>
+
+  <!-- custom for demo purposes -->
+  <script src="/js/adminCustom.js" nonce="<%= nonce %>"></script>
+
+  <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
+  <!-- <script src="js/pages/dashboard.js"></script> -->
+
+  <!-- Page footer script -->
+  <!-- Page specific script -->
+  <script nonce="<%= nonce %>">
+    $(function () {
+      //Initialize Select2 Elements
+      $('.select2').select2()
+    })
+  </script>
+  <%- footerScripts %>
+
+
+    <!-- alert messages -->
+    <% if (typeof success !=='undefined' && success.length> 0) { %>
+
+      <script nonce="<%= nonce %>">
+
+        toastr.success("<%= success[0] %>", "Success");
+      </script>
+      <% } %>
+
+
+        <% if (typeof confirmAction !=='undefined' && confirmAction.length> 0) { %>
+          <script nonce="<%= nonce %>">
+            const confirmData = JSON.parse('<%- confirmAction %>');
+            showConfirmDialog(confirmData)
+          </script>
+          <% } %>
+
+
+
+            <% if (typeof error !=='undefined' && error.length> 0) { %>
+              <% error.forEach(function(err) { %>
+                <script nonce="<%= nonce %>">
+                  // Triggering an error toast notification for each error
+                  toastr.error("<%= err.message %>", "Error", {
+                    closeButton: true,
+                    progressBar: true,
+                    timeOut: 5000,  // How long the toast will stay on screen (in milliseconds)
+                  });
+                </script>
+                <% }); %>
+                  <% } %>

@@ -1,0 +1,35 @@
+<% const section=echoIsDefined(response.section) %>
+  <% const preference=echoIsDefined(response.preference) %>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h4 class="modal-title">Add a new <%= response.singular %> to <%= response.section.title %> </h4>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <form id="<%= response.singular.replace(" ","") %>-form" action="/admin/services/<%= response.serviceId %>/sections/<%= section.id %>/preferences"
+            method="POST" enctype="multipart/form-data">
+            <div class="modal-body">
+                   <div class="form-group">
+                            <label>Add to Other Sections</label>
+                            <select class="select2" multiple="multiple" data-placeholder="Select Sections"
+                                style="width: 100%;" name="preferenceGroups[]" id="preferenceGroups">
+                                    <% response.allOtherServicesSections.forEach(function(sec) { %>
+                                        <option value="<%= sec.id %>" %>><%= sec.title %>
+                                        </option>
+                                        <% }); %>
+                            </select>
+                        </div>
+                <%- include('../../../components/preference-section/question-form.ejs', { section, preference }) %>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+        </form>
+    </div>
+    <!-- /.modal-content -->
+</div>
+<!-- /.modal-dialog -->

@@ -1,0 +1,380 @@
+<%
+    const notification = echoIsDefined(response.notification);
+
+    function formatDateTimeLocal(date) {
+        if (!date) return '';
+        const d = new Date(date);
+        if (Number.isNaN(d.getTime())) return '';
+
+        const pad = (n) => String(n).padStart(2, '0');
+
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function formatPayload(payload) {
+        if (!payload) return '';
+        return typeof payload === 'string' ? payload : JSON.stringify(payload, null, 2);
+    }
+%>
+
+<!-- Language -->
+<!-- <div class="form-group">
+    <label for="language">Language</label>
+    <select name="language" id="language" class="custom-select select2">
+        <option value="">Select language</option>
+        <% (response.languages || []).forEach(function(lang) { %>
+            <option
+                value="<%= lang %>"
+                <%= notification && notification.language === lang ? 'selected' : '' %>>
+                <%= lang.toUpperCase() %>
+            </option>
+        <% }) %>
+    </select>
+</div> -->
+
+
+<!-- Title -->
+<div class="form-group">
+    <label for="title">Title</label>
+    <input
+        type="text"
+        name="title"
+        id="title"
+        class="form-control form-control-border border-width-2"
+        value="<%= notification ? notification.title : '' %>"
+        placeholder="Enter title"
+    />
+</div>
+
+<!-- Body -->
+<div class="form-group">
+    <label for="body">Body</label>
+    <textarea
+        name="body"
+        id="body"
+        rows="4"
+        class="form-control form-control-border border-width-2"
+        placeholder="Enter notification body"
+    ><%= notification ? notification.body : '' %></textarea>
+</div>
+
+<!-- Type -->
+<!-- <div class="form-group">
+    <label for="type">Type</label>
+    <select name="type" id="type" class="custom-select select2">
+        <option value="">Select type</option>
+        <% (response.types || []).forEach(function(item) { %>
+            <option
+                value="<%= item %>"
+                <%= notification && notification.type === item ? 'selected' : '' %>>
+                <%= item %>
+            </option>
+        <% }) %>
+    </select>
+</div> -->
+
+<!-- Payload -->
+<div class="form-group">
+    <label for="payload">Payload (JSON)</label>
+    <textarea
+        name="payload"
+        id="payload"
+        rows="6"
+        class="form-control form-control-border border-width-2"
+        placeholder='Example: {"appointmentId":10,"status":"confirmed"}'
+    ><%= formatPayload(notification ? notification.payload : '') %></textarea>
+</div>
+
+<!-- External Link -->
+<div class="form-group">
+    <label for="externalLink">External Link</label>
+    <input
+        type="url"
+        name="externalLink"
+        id="externalLink"
+        class="form-control form-control-border border-width-2"
+        value="<%= notification ? notification.externalLink : '' %>"
+        placeholder="https://example.com/page"
+    />
+</div>
+
+<!-- Is Public -->
+<div class="form-group">
+    <label for="isPublic">Is Public?</label>
+    <select name="isPublic" id="isPublic" class="custom-select">
+        <option value="1" <%= notification && notification.isPublic === true ? 'selected' : '' %>>
+            Yes
+        </option>
+        <option value="0" <%= !notification || notification.isPublic === false ? 'selected' : '' %>>
+            No
+        </option>
+    </select>
+</div>
+
+<!-- Notification Able Type -->
+<div class="form-group">
+    <label for="notificationAbleType">Notification Able App</label>
+    <select name="notificationAbleType" id="notificationAbleType" class="custom-select select2" required>
+        <!-- الخيار الافتراضي -->
+        <option value="">Select type</option>
+
+        <!-- خيارات الأنواع المتاحة -->
+        <% (response.notificationAbleTypes || []).forEach(function(item) { %>
+            <option
+                value="<%= item %>"
+                <%= notification && notification.notificationAbleType === item ? 'selected' : '' %>
+            >
+                <%= item %>
+            </option>
+        <% }) %>
+    </select>
+</div>
+
+
+<!-- Notification Able Id -->
+<div class="form-group" id="notificationAbleIdGroup">
+    <label for="notificationAbleId">Notification Able ID</label>
+        <select name="notificationAbleId" id="notificationAbleId" class="custom-select select2">
+            <option value="">Select Notification Able ID</option>
+        </select>
+</div>
+
+
+<!-- Read At -->
+<!-- <div class="form-group">
+    <label for="readAt">Read At</label>
+    <input
+        type="datetime-local"
+        name="readAt"
+        id="readAt"
+        class="form-control form-control-border border-width-2"
+        value="<%= notification ? formatDateTimeLocal(notification.readAt) : '' %>"
+    />
+</div> -->
+
+<!-- Sent At -->
+<!-- <div class="form-group">
+    <label for="sentAt">Sent At</label>
+    <input
+        type="datetime-local"
+        name="sentAt"
+        id="sentAt"
+        class="form-control form-control-border border-width-2"
+        value="<%= notification ? formatDateTimeLocal(notification.sentAt) : '' %>"
+    />
+</div> -->
+
+<!-- Icon -->
+<div class="form-group">
+    <label for="customFile">Icon</label>
+    
+    <!-- Preview Box -->
+    <div id="previewBox" class="border rounded p-3 bg-light text-center"
+        style="min-height: 220px; display:flex; align-items:center; justify-content:center;">
+        <% if (notification) { %>
+            <img src="<%= notification.icon %>" alt="Preview" id="imagePreview" class="img-fluid rounded"
+                style="max-height: 200px;">
+            <% } else { %>
+                <span class="text-muted">No preview available</span>
+        <% } %>
+    </div>
+    
+
+    <div class="custom-file">
+        <input type="file" name="file" id="fileInput" class="custom-file-input">
+        <label class="custom-file-label" for="fileInput">Choose file</label>
+    </div>
+
+</div>
+
+<div class="form-group-lg mt-4"></div>
+
+<% const formId = response.singular.replace(/\s+/g, '') + '-form'; %>
+
+<script nonce="<%= nonce %>">
+    const formId = "<%= formId %>";
+
+    $(function () {
+        $('.select2').select2({
+            width: '100%'
+        });
+
+        $.validator.addMethod("validJson", function (value, element) {
+            if ($.trim(value) === '') return true;
+
+            try {
+                JSON.parse(value);
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }, "Payload must be valid JSON.");
+
+        initFormValidation(formId);
+
+        $("#" + formId).on('submit', function (event) {
+            event.preventDefault();
+
+            if ($(this).valid() && $(this).hasClass('ajax-form') == false) {
+                this.submit();
+            }
+        });
+
+        $('#notificationAbleType, #language, #type').on('change', function () {
+            $(this).valid();
+        });
+    });
+
+    function initFormValidation(formId) {
+        $("#" + formId).validate({
+            ignore: [],
+            rules: {
+//                userId: {
+//                  digits: true
+//                },
+                notificationAbleId: {
+                    digits: true
+                },
+                notificationAbleType: {
+                    required: true
+                },
+                // language: {
+                //     required: true
+                // },
+                title: {
+                    required: true
+                },
+                body: {
+                    required: true
+                },
+                // type: {
+                //     required: true
+                // },
+                externalLink: {
+                    url: true
+                },
+                payload: {
+                    validJson: true
+                }
+            },
+            messages: {
+//                userId: {
+                    //digits: "User ID must be a valid number."
+//                },
+                notificationAbleId: {
+                    digits: true,
+                    required: function () {
+                        return $('#isPublic').val() === "0";
+                    }
+                },
+                notificationAbleType: {
+                    required: "Notification able type is required."
+                },
+                // language: {
+                //     required: "Language is required."
+                // },
+                title: {
+                    required: "Title is required."
+                },
+                body: {
+                    required: "Body is required."
+                },
+                // type: {
+                //     required: "Type is required."
+                // },
+                externalLink: {
+                    url: "Please enter a valid URL."
+                },
+                payload: {
+                    validJson: "Payload must be valid JSON."
+                }
+            },
+            errorElement: 'p',
+            errorPlacement: function (error, element) {
+                error.addClass('invalid-feedback');
+
+                if (element.hasClass('select2-hidden-accessible')) {
+                    element.next('.select2-container').after(error);
+                } else {
+                    element.closest('.form-group').append(error);
+                }
+            },
+            highlight: function (element) {
+                const $element = $(element);
+                $element.addClass('is-invalid');
+
+                if ($element.hasClass('select2-hidden-accessible')) {
+                    $element.next('.select2-container').find('.select2-selection').addClass('is-invalid');
+                }
+            },
+            unhighlight: function (element) {
+                const $element = $(element);
+                $element.removeClass('is-invalid');
+
+                if ($element.hasClass('select2-hidden-accessible')) {
+                    $element.next('.select2-container').find('.select2-selection').removeClass('is-invalid');
+                }
+            }
+        });
+    }
+
+    function toggleUserField() {
+        const isPublic = $('#isPublic').val();
+
+        if (isPublic === "1") {
+            $('#notificationAbleIdGroup').hide();
+            $('#notificationAbleId').val('').trigger('change');
+        } else {
+            $('#notificationAbleIdGroup').show();
+        }
+    }
+
+    $(document).ready(function () {
+
+        toggleUserField();
+
+        $('#isPublic').on('change', function () {
+            toggleUserField();
+        });
+
+    });
+
+    const psps = JSON.parse('<%- JSON.stringify(response.psps || []) %>');
+    const owners = JSON.parse('<%- JSON.stringify(response.owners || []) %>');
+
+    function loadUsersByType(type) {
+    const select = $('#notificationAbleId');
+    select.empty();
+    select.append('<option value="">Select Notification Able ID</option>');
+
+    let users = [];
+    if (type === 'PSP') users = psps;
+    if (type === 'PetOwner') users = owners;
+
+    users.forEach(user => {
+        select.append(`
+            <option value="${user.id}">
+                ${user.firstName || 'User'} (ID: ${user.id})
+            </option>
+        `);
+    });
+}
+
+// عند تغيير النوع
+$('#notificationAbleType').on('change', function () {
+    const type = $(this).val();
+    loadUsersByType(type);
+});
+
+// إعداد القيم السابقة عند التحرير
+const selectedType = "<%= notification ? notification.notificationAbleType : '' %>";
+const selectedUserId = "<%= notification ? notification.notificationAbleId : '' %>";
+if (selectedType) {
+    loadUsersByType(selectedType);
+    if (selectedUserId) {
+        setTimeout(() => {
+            $('#notificationAbleId').val(selectedUserId).trigger('change');
+        }, 100);
+    }
+}
+</script>

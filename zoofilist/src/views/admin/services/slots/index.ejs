@@ -1,0 +1,33 @@
+<div class="card">
+    <div class="card-header">
+        <h3 class="d-inline-block">
+            <i class="fas fa-clock"></i> Time Slots
+        </h3>
+        <% if (can(user, 'create-pet-section' )) { %>
+            <a href="#" data-link="/admin/services/<%= response.service.id %>/slots/create"
+                class="ajax-modal-btn btn btn-sm bg-gradient-secondary float-right">
+                Add a Time Slot
+            </a>
+            <% } %>
+    </div>
+    <div class="card-body">
+        <% slots.forEach((slot, index)=> { %>
+            <div class="btn btn-app mb-2 bg-<%=(slot.isActive  ? 'success' : 'danger') %>" style="cursor:default;">
+                <span class="badge bg-gradient-gray-dark border" style="right:15px">
+                    <a class="ajax-modal-btn bg-gradient-gray-dark" style="cursor: pointer;"
+                        data-link="/admin/services/<%= slot.serviceId %>/slots/<%= slot.id %>/edit">
+                        <i class="fas fa-pencil-alt"></i>
+                    </a>
+                </span>
+                <form action="/admin/services/<%= slot.serviceId %>/slots/<%= slot.id %>?_method=DELETE" method="POST"
+                    class="data-form badge p-0">
+                    <button type="submit" class="confirm ajax-silent bg-danger border">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </form>
+                <i class="fas fa-clock "></i>
+                <%= slot.slotTitle %>
+            </div>
+            <% }) %>
+    </div>
+</div>

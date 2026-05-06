@@ -1,0 +1,444 @@
+<section class="content">
+    <div class="container-fluid">
+        <%
+        function formatDate(date) {
+            if (!date) return '-';
+            return new Date(date).toLocaleDateString('en-GB');
+        }
+
+        function getDefaultAddress(psp) {
+            if (!psp?.addresses || !psp.addresses.length) return null;
+            return psp.addresses.find(addr => addr.isDefault) || psp.addresses[0];
+        }
+
+        function getCountry(psp) {
+            const defaultAddress = getDefaultAddress(psp);
+            return defaultAddress?.country || '-';
+        }
+
+        function getProfileStatus(psp) {
+            return String(psp?.preferencesStatus || '').toLowerCase() === 'completed'
+            ? 'Completed Profile'
+            : 'Incomplete Profile';
+        }
+
+        function getStatusBadge(status) {
+            const value = String(status || '').toLowerCase();
+
+            if (value === 'active') return 'badge-success';
+            if (value === 'readytouse') return 'badge-info';
+            if (value === 'completed') return 'badge-primary';
+            if (value === 'pending') return 'badge-warning';
+            if (value === 'inactive' || value === 'suspended') return 'badge-secondary';
+
+            return 'badge-dark';
+        }
+
+        function getQuizBadge(status) {
+            const value = String(status || '').toLowerCase();
+
+            if (value === 'pass' || value === 'passed') return 'badge-success';
+            if (value === 'failed' || value === 'fail') return 'badge-danger';
+            if (value === 'pending') return 'badge-warning';
+
+            return 'badge-secondary';
+        }
+
+        function formatQuizText(status) {
+            const value = String(status || '').toLowerCase();
+
+            if (value === 'pass' || value === 'passed') return 'Passed';
+            if (value === 'failed' || value === 'fail') return 'Failed';
+            if (value === 'pending') return 'Pending';
+
+            return status || 'N/A';
+        }
+
+        const psp = response?.psp;
+        const defaultAddress = getDefaultAddress(psp);
+        const profileStatus = getProfileStatus(psp);
+        %>
+
+        <div class="row">
+        <div class="col-md-3">
+
+            <!-- Profile Image -->
+            <div class="card card-primary card-outline">
+            <div class="card-body box-profile">
+                <div class="text-center">
+                <img
+                    class="profile-user-img img-fluid img-circle"
+                    src="<%= psp?.icon || psp?.mainImage?.imageUrl || '/default.png' %>"
+                    alt="User profile picture"
+                >
+                </div>
+
+                <h3 class="profile-username text-center">
+                <%= psp?.firstName || '-' %> <%= psp?.lastName || '' %>
+                </h3>
+
+                <p class="text-muted text-center">Pet Service Provider</p>
+
+                <ul class="list-group list-group-unbordered mb-3">
+                <%
+                const ratingTotal = Number(psp?.overAllRating || 0);
+                const ratingCount = Number(psp?.overAllRatingCount || 0);
+                const ratingAverage = ratingCount > 0 ? (ratingTotal / ratingCount) : 0;
+                const roundedRating = Math.round(ratingAverage);
+                %>
+
+                <li class="list-group-item">
+                <b>Rating</b>
+                <div class="float-right">
+                    <small><i class="fas fa-star <%= roundedRating >= 1 ? 'text-warning' : 'text-secondary' %>" style="font-size: 16px;"></i></small>
+                    <small><i class="fas fa-star <%= roundedRating >= 2 ? 'text-warning' : 'text-secondary' %>" style="font-size: 16px;"></i></small>
+                    <small><i class="fas fa-star <%= roundedRating >= 3 ? 'text-warning' : 'text-secondary' %>" style="font-size: 16px;"></i></small>
+                    <small><i class="fas fa-star <%= roundedRating >= 4 ? 'text-warning' : 'text-secondary' %>" style="font-size: 16px;"></i></small>
+                    <small><i class="fas fa-star <%= roundedRating >= 5 ? 'text-warning' : 'text-secondary' %>" style="font-size: 16px;"></i></small>
+                    <small class="ml-1"><%= ratingAverage.toFixed(1) %> (<%= ratingCount %>)</small>
+                </div>
+                </li>
+                
+                <!-- <li class="list-group-item">
+                    <b>Status</b>
+                    <a class="float-right">
+                    <%= psp?.isOnline ? 'Online' : 'Offline' %>
+                    </a>
+                </li> -->
+                </ul>
+
+                <!-- <a
+                href="tel:<%= defaultAddress?.phoneNumber || psp?.user?.phoneNumber || '' %>"
+                class="btn btn-primary btn-block"
+                >
+                <b>Contact</b>
+                </a> -->
+            </div>
+            </div>
+            <!-- /.card -->
+
+            <!-- About Me Box -->
+            <div class="card card-primary">
+            <div class="card-header">
+                <h3 class="card-title">About Me</h3>
+            </div>
+
+            <div class="card-body">
+                <strong><i class="fas fa-briefcase mr-1"></i> Experience Since</strong>
+
+                <p class="text-muted">
+                <%= psp?.experienceStartDate ? formatDate(psp.experienceStartDate) : '-' %>
+                </p>
+
+                <hr>
+
+                <strong><i class="fas fa-map-marker-alt mr-1"></i> Location</strong>
+
+                <p class="text-muted">
+                <%= defaultAddress?.city || '-' %><%= defaultAddress?.state ? ', ' + defaultAddress.state : '' %>
+                </p>
+
+                <hr>
+
+                <strong><i class="fas fa-pencil-alt mr-1"></i> Preferences</strong>
+
+                <p class="text-muted">
+                <% if (psp?.preferences && psp.preferences.length) { %>
+                    <% psp.preferences.forEach((pref) => { %>
+                    <span class="badge badge-info mr-1 mb-1"><%= pref.title || '-' %></span>
+                    <% }) %>
+                <% } else { %>
+                    <span>No preferences available</span>
+                <% } %>
+                </p>
+
+                <hr>
+
+                <strong><i class="far fa-file-alt mr-1"></i> Notes</strong>
+
+                <p class="text-muted">
+                Preferences Status: <%= psp?.preferencesStatus || '-' %><br>
+                Quiz Status: <%= formatQuizText(psp?.quizStatus) %><br>
+                Account Status: <%= psp?.user?.accountStatus || '-' %><br>
+                Background Check: <%= psp?.backgroundCheckStatus || '-' %>
+                </p>
+            </div>
+            </div>
+            <!-- /.card -->
+        </div>
+        <!-- /.col -->
+
+        <div class="col-md-9">
+            <div class="card">
+            <div class="card-header p-2">
+                <ul class="nav nav-pills">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#overview" data-toggle="tab">Overview</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#address" data-toggle="tab">Address</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#insurances" data-toggle="tab">Insurances</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#services" data-toggle="tab">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#preferences" data-toggle="tab">Preferences</a>
+                </li>
+                </ul>
+            </div>
+
+            <div class="card-body">
+                <div class="tab-content">
+
+                <!-- Overview -->
+                <div class="active tab-pane" id="overview">
+                    <div class="post">
+                    <div class="row">
+                        <div class="col-md-6">
+                        <p><strong>First Name:</strong> <%= psp?.firstName || '-' %></p>
+                        <p><strong>Last Name:</strong> <%= psp?.lastName || '-' %></p>
+                        <p><strong>Birth Date:</strong> <%= psp?.birthDate ? formatDate(psp.birthDate) : '-' %></p>
+                        <p><strong>Gender:</strong> <%= psp?.gender === 'pns' ? 'Prefer not to say' : (psp?.gender || '-') %></p>
+                        <p><strong>Country:</strong> <%= getCountry(psp) %></p>
+                        <p><strong>City:</strong> <%= defaultAddress?.city || '-' %></p>
+                        <p><strong>State:</strong> <%= defaultAddress?.state || '-' %></p>
+                        <p><strong>Experience Start:</strong> <%= psp?.experienceStartDate ? formatDate(psp.experienceStartDate) : '-' %></p>
+                        <p><strong>Created At:</strong> <%= psp?.createdAt ? formatDate(psp.createdAt) : '-' %></p>
+                        </div>
+
+                        <div class="col-md-6">
+                        <p>
+                            <strong>Account Status:</strong>
+                            <span class="badge <%= getStatusBadge(psp?.status) %>">
+                            <%= psp?.status || 'N/A' %>
+                            </span>
+                        </p>
+
+                        <p>
+                            <strong>Profile Status:</strong>
+                            <span class="badge <%= profileStatus === 'Completed Profile' ? 'badge-success' : 'badge-danger' %>">
+                            <%= profileStatus %>
+                            </span>
+                        </p>
+
+                        <p><strong>Background Check:</strong> <%= psp?.backgroundCheckStatus || '-' %></p>
+                        <p><strong>Preferences Status:</strong> <%= psp?.preferencesStatus || '-' %></p>
+                        <p><strong>Default Address:</strong> <%= psp?.setDefaultAddress ? 'Yes' : 'No' %></p>
+
+                        <!-- <p>
+                            <strong>Login Status:</strong>
+                            <span class="badge <%= psp?.loginStatus === 'loggedIn' ? 'badge-success' : 'badge-secondary' %>">
+                            <%= psp?.loginStatus === 'loggedIn' ? 'Logged In' : (psp?.loginStatus || 'Offline') %>
+                            </span>
+                        </p> -->
+
+                        <!-- <p>
+                            <strong>Online:</strong>
+                            <span class="badge <%= psp?.isOnline ? 'badge-success' : 'badge-secondary' %>">
+                            <%= psp?.isOnline ? 'Online' : 'Offline' %>
+                            </span>
+                        </p> -->
+
+                        <p>
+                            <strong>Quiz Status:</strong>
+                            <span class="badge <%= getQuizBadge(psp?.quizStatus) %>">
+                            <%= formatQuizText(psp?.quizStatus) %>
+                            </span>
+                        </p>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                        <p>
+                            <strong>Rating:</strong>
+                            <small><i class="fas fa-star <%= roundedRating >= 1 ? 'text-warning' : 'text-secondary' %>" style="font-size: 16px;"></i></small>
+                            <small><i class="fas fa-star <%= roundedRating >= 2 ? 'text-warning' : 'text-secondary' %>" style="font-size: 16px;"></i></small>
+                            <small><i class="fas fa-star <%= roundedRating >= 3 ? 'text-warning' : 'text-secondary' %>" style="font-size: 16px;"></i></small>
+                            <small><i class="fas fa-star <%= roundedRating >= 4 ? 'text-warning' : 'text-secondary' %>" style="font-size: 16px;"></i></small>
+                            <small><i class="fas fa-star <%= roundedRating >= 5 ? 'text-warning' : 'text-secondary' %>" style="font-size: 16px;"></i></small>
+                            <small class="ml-1"><%= ratingAverage.toFixed(1) %> (<%= ratingCount %>)</small>
+                        </p>
+
+                        <p><strong>Email:</strong> <%= psp?.user?.email || '-' %></p>
+                        <p><strong>Phone:</strong> <%= psp?.user?.phoneNumber || '-' %></p>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <!-- /.tab-pane -->
+
+                <!-- Address -->
+                <div class="tab-pane" id="address">
+                    <% if (psp?.addresses && psp.addresses.length) { %>
+                    <div class="row">
+                        <% psp.addresses.forEach((address) => { %>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                            <div class="card-header">
+                                <strong><%= address?.addressTitle || 'Address' %></strong>
+                                <% if (address?.isDefault) { %>
+                                <span class="badge badge-success float-right">Default</span>
+                                <% } %>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Country:</strong> <%= address?.country || '-' %></p>
+                                <p><strong>City:</strong> <%= address?.city || '-' %></p>
+                                <p><strong>State:</strong> <%= address?.state || '-' %></p>
+                                <p><strong>Street:</strong> <%= address?.street || '-' %></p>
+                                <p><strong>Postal Code:</strong> <%= address?.postalCode || '-' %></p>
+                                <p><strong>Home Type:</strong> <%= address?.homeType || '-' %></p>
+                                <p><strong>Yard Type:</strong> <%= address?.yardType || '-' %></p>
+                                <p><strong>Status:</strong> <%= address?.status || '-' %></p>
+                                <p><strong>Phone:</strong> <%= address?.phoneNumber || '-' %></p>
+                                <p><strong>Address Details:</strong> <%= address?.addressDetails || '-' %></p>
+                                <p><strong>Latitude:</strong> <%= address?.latitude ?? '-' %></p>
+                                <p><strong>Longitude:</strong> <%= address?.longitude ?? '-' %></p>
+                            </div>
+                            </div>
+                        </div>
+                        <% }) %>
+                    </div>
+                    <% } else { %>
+                    <p class="text-muted">No addresses found.</p>
+                    <% } %>
+                </div>
+                <!-- /.tab-pane -->
+
+                <!-- Insurances -->
+                <div class="tab-pane" id="insurances">
+                    <% if (psp?.insurances && psp.insurances.length) { %>
+                    <% psp.insurances.forEach((ins) => { %>
+                        <div class="card mb-2 p-3">
+                        <b><%= ins?.providerName || '-' %></b>
+                        <span class="badge <%= ins?.status === 'verified' ? 'badge-success' : ins?.status === 'pending' ? 'badge-warning' : 'badge-danger' %>">
+                            <%= ins?.status || '-' %>
+                        </span>
+
+                        <div><small>Ref: <%= ins?.insuranceRefNumber || '-' %></small></div>
+                        <div><small>Start: <%= ins?.startDate ? formatDate(ins.startDate) : '-' %></small></div>
+                        <div><small>Expire: <%= ins?.expirationDate ? formatDate(ins.expirationDate) : '-' %></small></div>
+
+                        <% if (ins?.documentPath) { %>
+                            <a href="<%= ins.documentPath %>" target="_blank">View Document</a>
+                        <% } %>
+                        </div>
+                    <% }) %>
+                    <% } else { %>
+                    <p class="text-muted">No insurances found.</p>
+                    <% } %>
+                </div>
+                <!-- /.tab-pane -->
+
+                <!-- Services -->
+                <div class="tab-pane" id="services">
+                    <% if (psp?.services && psp.services.length) { %>
+                    <div class="row">
+                        <% psp.services.forEach((service) => { %>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card mb-3 h-100">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                <img
+                                    src="<%= service?.icon || '/default-service.png' %>"
+                                    alt="<%= service?.title || 'service' %>"
+                                    style="width: 70px; height: 70px; object-fit: contain;"
+                                >
+                                </div>
+
+                                <h5 class="card-title"><%= service?.title || '-' %></h5>
+                                <p class="card-text text-muted"><%= service?.subtitle || '-' %></p>
+
+                                <% if (service?.PSPService) { %>
+                                <p class="mb-1">
+                                    <span class="badge <%= service.PSPService.status === 'pending' ? 'badge-warning' : service.PSPService.status === 'completed' ? 'badge-success' : 'badge-secondary' %>">
+                                    <%= service.PSPService.status || 'N/A' %>
+                                    </span>
+                                </p>
+
+                                <p class="mb-1"><strong>Criteria:</strong> <%= service.PSPService.criteria || '-' %></p>
+                                <p class="mb-1"><strong>Slots:</strong> <%= service.PSPService.slots || '-' %></p>
+                                <p class="mb-1"><strong>Rates:</strong> <%= service.PSPService.rates || '-' %></p>
+                                <% } else { %>
+                                <span class="badge badge-secondary">No PSPService</span>
+                                <% } %>
+                            </div>
+                            </div>
+                        </div>
+                        <% }) %>
+                    </div>
+                    <% } else { %>
+                    <div class="post">
+                        <p class="text-muted">No services found.</p>
+                    </div>
+                    <% } %>
+                </div>
+                <!-- /.tab-pane -->
+
+                <!-- Preferences -->
+                <div class="tab-pane" id="preferences">
+                    <% if (psp?.preferences && psp.preferences.length) { %>
+                    <% psp.preferences.forEach((section) => { %>
+                        <div class="card mb-3">
+                        <div class="card-header">
+                            <%= section?.title || '-' %>
+                            <span class="badge <%= section?.PreferenceSection?.sectionStatus === 'complete' ? 'badge-success' : 'badge-danger' %>">
+                            <%= section?.PreferenceSection?.sectionStatus || '-' %>
+                            </span>
+                        </div>
+
+                        <div class="card-body">
+                            <% if (section?.subtitle) { %>
+                            <p class="text-muted"><%= section.subtitle %></p>
+                            <% } %>
+
+                            <% if (section?.pspPreferences && section.pspPreferences.length) { %>
+                            <% section.pspPreferences.forEach((pref) => { %>
+                                <div class="mb-3">
+                                <b><%= pref?.title || '-' %></b>
+                                <p class="mb-1 text-muted"><%= pref?.subtitle || '' %></p>
+
+                                <% if (pref?.options && pref.options.length) { %>
+                                    <ul class="mb-0">
+                                    <% pref.options.forEach((opt) => { %>
+                                        <li>
+                                        <%= opt?.title || '-' %>
+                                        <% if (opt?.descriptionTitle) { %>
+                                            - <%= opt.descriptionTitle %>
+                                        <% } %>
+                                        </li>
+                                    <% }) %>
+                                    </ul>
+                                <% } else { %>
+                                    <p class="mb-0 text-muted">No options</p>
+                                <% } %>
+                                </div>
+                            <% }) %>
+                            <% } else { %>
+                            <p>No preferences yet</p>
+                            <% } %>
+                        </div>
+                        </div>
+                    <% }) %>
+                    <% } else { %>
+                    <p class="text-muted">No preferences found.</p>
+                    <% } %>
+                </div>
+                <!-- /.tab-pane -->
+
+                </div>
+                <!-- /.tab-content -->
+            </div>
+            </div>
+            <!-- /.card -->
+        </div>
+        <!-- /.col -->
+        </div>
+        <!-- /.row -->
+    </div>
+</section>

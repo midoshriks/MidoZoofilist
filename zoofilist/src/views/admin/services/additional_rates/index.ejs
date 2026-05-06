@@ -1,0 +1,62 @@
+<% const cardClasses=['secondary', 'success' , 'info' , 'warning' ]; %>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="d-inline-block">
+                <i class="fas fa-tags"></i> Additional Rates
+            </h3>
+            <% if (can(user, 'create-pet-section' )) { %>
+                <a href="#" data-link="/admin/services/<%=  response.service.id %>/additional/rates/create"
+                    class="ajax-modal-btn btn btn-sm bg-gradient-secondary float-right">
+                    Add a Additional Rate
+                </a>
+                <% } %>
+        </div>
+        <div class="card-body">
+            <div class="row">
+
+                <% if (!additionalRates || additionalRates.length===0) { %>
+                    <p class="text-muted">No additional rates found.</p>
+                    <% } %>
+
+                        <% additionalRates.forEach((additionalRate)=> { %>
+                            <div class="col-md-2">
+                                <div
+                                    class="alert alert-info h-100 alert-dismissible">
+
+
+                                    <!-- Edit -->
+                                    <a class="ajax-modal-btn position-absolute btn  btn-info border"
+                                        style="top: -10px;right: 25px;padding: 3px 6px;"
+                                        data-link="/admin/services/<%= response.service.id %>/additional/rates/<%= additionalRate.id %>/edit">
+                                        <i class="fas fa-pencil-alt"></i>
+                                    </a>
+
+                                    <!-- Delete -->
+                                    <form
+                                        action="/admin/services/<%= response.service.id %>/additional/rates/<%= additionalRate.id %>?_method=DELETE"
+                                        method="POST" class="data-form badge p-0">
+                                        <button type="submit"
+                                            class="confirm btn btn-sm btn-danger position-absolute border"
+                                            style="top: -10px; right: -10px;">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+
+                                    <!-- Icon -->
+                                    <h6>
+                                        <%= additionalRate?.additionalRate?.title %>
+                                    </h6>
+
+                                    <!-- Title -->
+                                    <span class="">
+                                        <%= additionalRate?.defaultValue %>
+                                            <i class="fas fa-percentage"></i>
+                                    </span>
+
+                                </div>
+                            </div>
+                            <% }) %>
+            </div>
+        </div>
+    </div>

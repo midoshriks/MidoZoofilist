@@ -1,0 +1,683 @@
+<% const banner=echoIsDefined(response.banner); const bannerZipCodes=banner ? banner.zipCodes.map(z=> z.zipCode) : [];
+    %>
+    <div class="row">
+        <div class="form-group col-md-6">
+            <label>Application</label>
+            <select name="app" id="appSelect" class="custom-select">
+                <option value="PSP" <%=banner && banner.app==='PSP' ? 'selected' : '' %>>PSP</option>
+                <option value="PetOwner" <%=banner && banner.app==='PetOwner' ? 'selected' : '' %>>Pet owner</option>
+                <option value="Both" <%=(banner && banner.app==='Both' || !banner) ? 'selected' : '' %>>Both</option>
+            </select>
+        </div>
+
+        <div class="form-group col-md-6" id="poBox">
+            <label>PO Display Screens</label>
+            <select name="poDisplayScreen" class="form-control">
+                <option value="">Choose Display Screen</option>
+                <% response.poDisplayScreens.forEach(screen=> { %>
+                    <option value="<%= screen %>" <%=banner && banner.displayScreen===screen ? 'selected' : '' %>><%=
+                            screen %>
+                    </option>
+                    <% }) %>
+            </select>
+        </div>
+
+        <div class="form-group col-md-6" id="pspBox">
+            <label>PSP Display Screens</label>
+            <select name="pspDisplayScreen" class="form-control">
+                <option value="">Choose Display Screen</option>
+                <% response.pspDisplayScreens.forEach(screen=> { %>
+                    <option value="<%= screen %>" <%=banner && banner.displayScreen===screen ? 'selected' : '' %>><%=
+                            screen %>
+                    </option>
+                    <% }) %>
+            </select>
+        </div>
+
+        <div class="form-group col-md-6" id="bothBox">
+            <label>Both Display Screens</label>
+            <select name="bothDisplayScreen" class="form-control">
+                <option value="">Choose Display Screen</option>
+                <% response.bothDisplayScreens.forEach(screen=> { %>
+                    <option value="<%= screen %>" <%=banner && banner.displayScreen===screen ? 'selected' : '' %>><%=
+                            screen %>
+                    </option>
+                    <% }) %>
+            </select>
+        </div>
+    </div>
+
+
+    <div class="form-group">
+        <label for="appThemeSelect">App Theme</label>
+        <select name="appTheme" class="custom-select" id="appThemeSelect">
+            <option value="both" <%=banner && banner.appTheme==='both' ? 'selected' : '' %>>Both</option>
+            <option value="light" <%=banner && banner.appTheme==='light' ? 'selected' : '' %>>Light</option>
+            <option value="dark" <%=banner && banner.appTheme==='dark' ? 'selected' : '' %>>Dark</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="positionInput">Position</label>
+        <input type="number" name="position" id="positionInput" class="form-control"
+            value="<%= banner ? banner.position : '0' %>" placeholder="Enter position">
+    </div>
+
+    <div class="row">
+        <div class="form-group col-md-6">
+            <label for="minVersionAndroid">Min Version Android</label>
+            <input type="text" name="minVersionAndroid" id="minVersionAndroid" class="form-control"
+                value="<%= banner ? banner.minVersionAndroid : '' %>"
+                placeholder="Enter minimum Android version (1.0.0)" title="Version must be in format, V, 1.0.0">
+        </div>
+        <div class="form-group col-md-6">
+            <label for="minVersionIos">Min Version Ios</label>
+            <input type="text" name="minVersionIos" id="minVersionIos" class="form-control"
+                value="<%= banner ? banner.minVersionIos : '' %>" placeholder="Enter minimum iOS version (1.0.0)"
+                title="Version must be in format, V, 1.0.0">
+        </div>
+    </div>
+
+
+    <div class="form-row">
+        <div class="form-group col-md-6">
+            <label for="startAtInput">Start At</label>
+            <input type="datetime-local" name="startAt" id="startAtInput" class="form-control"
+                value="<%= banner && banner.startAt ? banner.startAt.toISOString().slice(0,16) : '' %>">
+        </div>
+
+        <div class="form-group col-md-6">
+            <label for="endAtInput">End At</label>
+            <input type="datetime-local" name="endAt" id="endAtInput" class="form-control"
+                value="<%= banner && banner.endAt ? banner.endAt.toISOString().slice(0,16) : '' %>">
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        <label for="exampleSelectBorder">Status</label>
+        <select name="status" class="custom-select" id="exampleSelectBorder">
+            <option value="pending" <%=banner && banner.status=='pending' ? 'selected' : '' %>>Pending</option>
+            <option value="active" <%=banner && banner.status=='active' ? 'selected' : '' %>>Active</option>
+            <option value="inactive" <%=banner && banner.status=='inactive' ? 'selected' : '' %>>Inactive</option>
+        </select>
+    </div>
+
+    <!--Zipcode -->
+    <div class="border-bottom border-top mb-3 pt-2">
+        <div class="form-group">
+            <label for="customFile">Zip Codes</label>
+            <div class="row">
+                <!-- public -->
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <div class="icheck-primary d-inline">
+                            <input type="radio" id="public" name="isPublic" value="1" class="form-check-input" <%=banner
+                                && banner.isPublic ? 'checked' : '' %>>
+                            <label for="public">Public</label>
+                        </div>
+                    </div>
+                </div>
+                <!-- private -->
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <div class="icheck-primary d-inline">
+                            <input type="radio" id="private" name="isPublic" value="0" class="form-check-input"
+                                <%=banner && !banner.isPublic ? 'checked' : '' %>>
+                            <label for="private">Private</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="form-group <%= banner && !banner.isPublic ? '' : 'd-none' %>" id="options-select-box">
+            <label>Select Zip Codes</label>
+            <select class="form-control select2" id="optionsSelect" name="zipCodesInput[]" multiple>
+                <option value="ALL">All</option>
+                <% response.zipCodes.forEach(zip=> { %>
+                    <% if (zip.zipCode) { %>
+                        <option value="<%= zip.zipCode %>" <%=bannerZipCodes.includes(zip.zipCode) ? 'selected' : '' %>>
+                            <%= zip.zipCode %>
+                        </option>
+                        <% } %>
+                            <% }) %>
+            </select>
+        </div>
+    </div>
+
+
+
+
+
+    <div class="border-bottom mb-3">
+        <!-- Select DeepLink Type -->
+        <div class="form-group">
+            <label for="deepLinkType">Select Action</label>
+            <div class="row">
+                <!-- Pet Owner -->
+                <div class="col-sm-6" id="radioPetOwnerGroup">
+                    <div class="form-group">
+                        <div class="icheck-primary d-inline">
+                            <input type="radio" id="deepLinkPetOwner" name="deepLinkType" value="deepLinkPetOwner"
+                                class="form-check-input" <%=banner && banner.deepLinkType==='deepLinkPetOwner'
+                                ? 'checked' : '' %>
+                            >
+                            <label for="deepLinkPetOwner">Pet Owner App</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PSP -->
+                <div class="col-sm-6" id="radioPSPGroup">
+                    <div class="form-group">
+                        <div class="icheck-primary d-inline">
+                            <input type="radio" id="deepLinkPSP" name="deepLinkType" value="deepLinkPSP"
+                                class="form-check-input" <%=banner && banner.deepLinkType==='deepLinkPSP' ? 'checked'
+                                : '' %>
+                            >
+                            <label for="deepLinkPSP">PSP App</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Both -->
+                <div class="col-sm-6" id="radioBothGroup">
+                    <div class="form-group">
+                        <div class="icheck-primary d-inline">
+                            <input type="radio" id="deepLinkBoth" name="deepLinkType" value="deepLinkBoth"
+                                class="form-check-input" <%=banner && banner.deepLinkType==='deepLinkBoth' ? 'checked'
+                                : '' %>
+                            >
+                            <label for="deepLinkBoth">Both App</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- External Link -->
+                <div class="col-sm-6" id="radioExternalGroup">
+                    <div class="form-group">
+                        <div class="icheck-primary d-inline">
+                            <input type="radio" id="externalLink" name="deepLinkType" value="externalLink"
+                                class="form-check-input" <%=banner && banner.externalLink !=null && banner.externalLink
+                                !=='' ? 'checked' : '' %>
+                            >
+                            <label for="externalLink">External Link</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Select DeepLinkPet (conditionally displayed) -->
+        <div id="deepLinkPetDiv"
+            class="form-group  <%= banner && banner.deepLinkType === 'deepLinkPetOwner' ? '' : 'd-none' %>">
+            <label for="deepLinkPetAction">Select DeepLink Pet Action</label>
+            <select name="deepLinkPetAction" class="form-control" id="deepLinkPetActionSelect">
+                <option value="">Choose DeepLink Pet Action</option>
+                <% response.deepLinksPetOwner.forEach(link=> { %>
+                    <option data-payload="<%= link.payload.length > 0 ? true : false %>" value="<%= link.action %>"
+                        <%=banner && banner.action===link.action ? 'selected' : '' %> >
+                        <%= link.key %> ( <%= link.action %> )
+                    </option>
+                    <% }) %>
+            </select>
+        </div>
+        <!-- Select DeepLinkPSP Action -->
+        <div id="deepLinkPSPDiv"
+            class="form-group  <%= banner && banner.deepLinkType === 'deepLinkPSP' ? '' : 'd-none' %>">
+            <label for="deepLinkPSPAction">Select DeepLink PSP Action</label>
+            <select name="deepLinkPSPAction" class="form-control" id="deepLinkPSPActionSelect">
+                <option value="">Choose DeepLink PSP Action</option>
+                <% response.deepLinksPSP.forEach(link=> { %>
+                    <option data-payload="<%= link.payload.length > 0 ? true : false %>" value="<%= link.action %>"
+                        <%=banner && banner.action===link.action ? 'selected' : '' %>>
+                        <%= link.key %> ( <%= link.action %> )
+                    </option>
+                    <% }) %>
+            </select>
+        </div>
+
+        <div id="deepLinkBothDiv"
+            class="form-group <%= banner && banner.deepLinkType === 'deepLinkBoth' ? '' : 'd-none' %>">
+            <label>Select DeepLink Both Action</label>
+            <select name="deepLinkBothAction" class="form-control" id="deepLinkBothActionSelect">
+                <option value="">Choose Both Action</option>
+                <% response.deepLinksBoth.forEach(link=> { %>
+                    <option data-payload="<%= link.payload.length > 0 ? true : false %>" value="<%= link.action %>"
+                        <%=banner && banner.action===link.action ? 'selected' : '' %>>
+                        <%= link.key %> ( <%= link.action %> )
+                    </option>
+                    <% }) %>
+
+            </select>
+        </div>
+
+
+        <div class="form-group <%= banner && banner.payload != null && banner.deepLinkType !== '' ? '' : 'd-none' %>"
+            id="payloadInputContainer">
+            <label>Payload:</label>
+            <textarea name="payload" id="payloadInput" class="form-control" rows="4"
+                placeholder="payload"><%= banner && banner.payload != null ? banner.payload : '' %></textarea>
+        </div>
+
+
+        <div class="form-group <%= banner && banner.externalLink != null && banner.externalLink != '' ? '' : 'd-none' %>"
+            id="externalLinkInputContainer">
+            <label for="externalLinkInput">External Link</label>
+            <input type="url" name="externalLink" id="externalLinkInput" class="form-control"
+                value="<%= banner ? banner.externalLink : '' %>" placeholder="Enter external link">
+        </div>
+    </div>
+
+    <!-- Background Type Select -->
+    <div class="form-group">
+        <label class="font-weight-bold" for="backgroundTypeSelect">Background Type</label>
+        <select name="backgroundType" class="custom-select" id="backgroundTypeSelect">
+            <option value="lottie" <%=banner && banner.backgroundType==='lottie' ? 'selected' : '' %>>Lottie</option>
+            <option value="image" <%=banner && banner.backgroundType==='image' ? 'selected' : '' %>>Image</option>
+        </select>
+    </div>
+
+
+    <!-- File Upload + Preview -->
+    <div class="form-group">
+        <label class="font-weight-bold" for="customFile">Background File</label>
+
+        <!-- Preview Box -->
+        <div id="previewBox" class="border rounded p-3 bg-light text-center"
+            style="min-height: 220px; display:flex; align-items:center; justify-content:center;">
+            <% if (banner && banner.backgroundFile && banner.backgroundType==='image' ) { %>
+                <img src="<%= banner.backgroundFile %>" alt="Preview" id="imagePreview" class="img-fluid rounded"
+                    style="max-height: 200px;">
+                <% } else if (banner && banner.backgroundFile && banner.backgroundType==='lottie' ) { %>
+                    <lottie-player src="<%= banner.backgroundFile %>" background="transparent" speed="1" loop autoplay
+                        style="width:200px; height:200px;"></lottie-player>
+                    <% } else { %>
+                        <span class="text-muted">No preview available</span>
+                        <% } %>
+        </div>
+
+        <div id="loadingIndicator"
+            style="display:none; position:absolute; top:50%; left:50%; transform:translate(-50%, -50%);">
+            <div class="spinner-border text-primary" role="status">
+                <span class="sr-only">Loading....</span>
+            </div>
+        </div>
+
+
+
+        <div class="custom-file mb-3">
+            <input type="file" name="file" id="fileInput" class="custom-file-input">
+            <label class="custom-file-label" for="fileInput">Choose file</label>
+        </div>
+
+        <input type="hidden" id="backgroundFile" name="backgroundFile"
+            value="<%= banner ? banner.backgroundFile : '' %>">
+    </div>
+
+
+
+
+    <!-- Page specific script -->
+    <% const formId=response.singular.replace(" ", "") + '-form'; %>
+    
+    <!-- Page specific script -->
+    <script nonce=" <%=nonce %>">
+        formId = " <%=formId %>".replace(" ", "");
+        // zip codes
+        $(document).ready(function () {
+            $('#optionsSelect').select2({
+                tags: true,
+                tokenSeparators: [',', ' '],
+                placeholder: "Select or type zip codes",
+                width: '100%',
+                createTag: function (params) {
+                    return {
+                        id: params.term,
+                        text: params.term,
+                        newTag: true
+                    };
+                }
+            });
+
+            $('#optionsSelect').on('change', function () {
+                const selectedValues = $(this).val();
+
+                if (selectedValues && selectedValues.includes('ALL')) {
+                    // اختار كل الـ zip codes ماعدا ALL
+                    const allValues = [];
+
+                    $('#optionsSelect option').each(function () {
+                        const value = $(this).val();
+                        if (value !== 'ALL' && value !== '') {
+                            allValues.push(value);
+                        }
+                    });
+
+                    $('#optionsSelect').val(allValues).trigger('change.select2');
+                }
+            });
+
+            // Date Validation (End At / Start At)
+            const startAtInput = document.getElementById('startAtInput');
+            const endAtInput = document.getElementById('endAtInput');
+
+            // Min Version Field Accepts Invalid Characters
+            $.validator.addMethod("endAfterStart", function (value) {
+                const startVal = $('#startAtInput').val();
+                if (!startVal || !value) return true;
+                return new Date(value) > new Date(startVal);
+            }, "End Date must be after Start Date");
+
+            $.validator.addMethod("semverFormat", function (value, element) {
+                return this.optional(element) || /^\d+\.\d+\.\d+$/.test(value);
+            }, "Version must be in X.Y.Z format");
+
+
+
+
+
+
+            const $appSelect = $("#appSelect");
+
+            const $poBox = $("#poBox");
+            const $pspBox = $("#pspBox");
+            const $bothBox = $("#bothBox");
+
+            const $petLinkDiv = $("#deepLinkPetDiv");
+            const $pspLinkDiv = $("#deepLinkPSPDiv");
+            const $bothLinkDiv = $("#deepLinkBothDiv");
+            const $externalDiv = $("#externalLinkInputContainer");
+            const $payloadDiv = $("#payloadInputContainer");
+
+            const $radioPet = $("#radioPetOwnerGroup");
+            const $radioPSP = $("#radioPSPGroup");
+            const $radioBoth = $("#radioBothGroup");
+            const $radioExternal = $("#radioExternalGroup");
+
+            function updateApplicationUI() {
+
+                const app = $appSelect.val();
+
+                // hide displays
+                $poBox.hide();
+                $pspBox.hide();
+                $bothBox.hide();
+
+                // hide all radios except external (always visible)
+                $radioPet.addClass("d-none");
+                $radioPSP.addClass("d-none");
+                $radioBoth.addClass("d-none");
+
+                // hide deepLink divs
+                $petLinkDiv.addClass("d-none");
+                $pspLinkDiv.addClass("d-none");
+                $bothLinkDiv.addClass("d-none");
+                $externalDiv.addClass("d-none");
+                $payloadDiv.addClass("d-none");
+
+                if (app === "PSP") {
+                    $pspBox.show();
+                    $radioPSP.removeClass("d-none");
+                }
+
+                else if (app === "PetOwner") {
+                    $poBox.show();
+                    $radioPet.removeClass("d-none");
+                }
+
+                else if (app === "Both") {
+                    $bothBox.show();
+                    $radioBoth.removeClass("d-none");
+                }
+            }
+
+            function updateDeepLinkUI() {
+
+                const selected = $('input[name="deepLinkType"]:checked').val();
+
+                $petLinkDiv.addClass("d-none");
+                $pspLinkDiv.addClass("d-none");
+                $bothLinkDiv.addClass("d-none");
+                $externalDiv.addClass("d-none");
+                $payloadDiv.addClass("d-none");
+
+                if (selected === "deepLinkPetOwner") {
+                    $petLinkDiv.removeClass("d-none");
+                }
+                else if (selected === "deepLinkPSP") {
+                    $pspLinkDiv.removeClass("d-none");
+                }
+                else if (selected === "deepLinkBoth") {
+                    $bothLinkDiv.removeClass("d-none");
+                }
+                else if (selected === "externalLink") {
+                    $externalDiv.removeClass("d-none");
+                }
+            }
+
+
+            $('#deepLinkPetActionSelect, #deepLinkPSPActionSelect, #deepLinkBothActionSelect')
+                .on('change', function () {
+
+                    const hasPayload = $(this).find("option:selected").data("payload");
+
+                    if (hasPayload) {
+                        $payloadDiv.removeClass("d-none");
+                    } else {
+                        $payloadDiv.addClass("d-none");
+                    }
+                });
+
+            $appSelect.on("change", updateApplicationUI);
+            $('input[name="deepLinkType"]').on("change", updateDeepLinkUI);
+
+            updateApplicationUI();
+            updateDeepLinkUI();
+
+
+            // --- Show/hide select2 based on radio selection ---
+            $('input[name="isPublic"]').on('change', function () {
+                if ($('#private').is(':checked')) {
+                    $('#options-select-box').removeClass('d-none');
+                } else {
+                    $('#options-select-box').addClass('d-none');
+                }
+            });
+
+
+            // --- Detect new tags on submit ---
+            $('#' + formId).on('submit', function (e) {
+                e.preventDefault(); // prevent default form submission for demo
+
+                // Get Select2 selected items
+                const selectedData = $('#optionsSelect').select2('data');
+
+                // Extract text values and convert to numbers
+                const allValues = selectedData.map(item => Number(item.text.trim()));
+
+                // Create a hidden input for each value
+                allValues.forEach(val => {
+                    $('<input>').attr({
+                        type: 'hidden',
+                        name: 'zipCodesInput[]', // array format
+                        value: val
+                    }).appendTo('#' + formId);
+                });
+
+                // Now the form submits with zipCodesInput as [3,6,7]
+                //MS this.submit(); // submit the form normally
+
+                initFormValidation(formId);
+                if ($(this).valid() && $(this).hasClass('ajax-form') == false) {
+                    this.submit();
+                }
+            });
+
+            $('#backgroundTypeSelect').on('change', function () {
+                const selectedType = $(this).val();
+                // Clear previous preview
+                $('#previewBox').empty();
+                
+                $('#previewBox').html('<span class="text-muted">No preview available</span>');
+            });
+        });
+
+
+        function initFormValidation(formId) {
+            $("#" + formId).validate({
+                rules: {
+                    app: { required: true },
+                    poDisplayScreen: {
+                        required: function () {
+                            return $("#appSelect").val() === "PetOwner";
+                        }
+                    },
+                    pspDisplayScreen: {
+                        required: function () {
+                            return $("#appSelect").val() === "PSP";
+                        }
+                    },
+                    bothDisplayScreen: {
+                        required: function () {
+                            return $("#appSelect").val() === "Both";
+                        }
+                    },
+
+                    // Min Version Field Accepts Invalid Characters
+                    minVersionAndroid: {
+                        //required: true,
+                        semverFormat: true
+                    },
+                    minVersionIos: {
+                        //required: true,
+                        semverFormat: true
+                    },
+
+                    appTheme: { required: true },
+                    position: {
+                        required: true,
+                        min: 0
+                    },
+
+                    // Date Validation (End At / Start At)
+                    startAt: { required: true },
+                    endAt: {
+                        required: true,
+                        endAfterStart: true
+                    },
+
+                    status: { required: true },
+                    isPublic: { required: true },
+
+                    "zipCodesInput[]": {
+                        required: function () {
+                            return $("#private").is(":checked");
+                        }
+                    },
+
+                    deepLinkType: { required: true },
+
+                    deepLinkPetAction: {
+                        required: function () {
+                            return $("#deepLinkPetOwner").is(":checked");
+                        }
+                    },
+                    deepLinkPSPAction: {
+                        required: function () {
+                            return $("#deepLinkPSP").is(":checked");
+                        }
+                    },
+                    deepLinkBothAction: {
+                        required: function () {
+                            return $("#deepLinkBoth").is(":checked");
+                        }
+                    },
+
+                    externalLink: {
+                        required: function () {
+                            return $("#externalLink").is(":checked");
+                        }
+                    },
+
+                    file: {
+                        required: function () {
+                            return $("#backgroundTypeSelect").val() === "image" &&
+                                $("input[name='backgroundFile']").val() === "";
+                        }
+                    }
+                },
+
+                messages: {
+
+                    app: { required: "Application is required." },
+
+                    poDisplayScreen: { required: "Please select a Pet Owner display screen." },
+                    pspDisplayScreen: { required: "Please select a PSP display screen." },
+                    bothDisplayScreen: { required: "Please select a display screen." },
+
+                    // Min Version Field Accepts Invalid Characters
+                    minVersionAndroid: {
+                        //required: "Minimum Android version is required.",
+                        semverFormat: "Format must be X.Y.Z (e.g., 1.0.0)"
+                    },
+                    minVersionIos: {
+                        //required: "Minimum iOS version is required.",
+                        semverFormat: "Format must be X.Y.Z (e.g., 1.0.0)"
+                    },
+
+                    appTheme: { required: "App theme is required." },
+
+                    position: {
+                        required: "Position is required.",
+                        min: "Position must be 0 or greater."
+
+                    },
+
+                    startAt: { required: "Start date/time is required." },
+                    endAt: {
+                        required: "End date/time is required.",
+                        endAfterStart: "End date/time must be after Start date/time."
+                    },
+
+                    status: { required: "Status is required." },
+
+                    isPublic: { required: "Please select a visibility option." },
+
+
+                    "zipCodesInput[]": {
+                        required: "Please select at least one zip code."
+                    },
+
+                    deepLinkType: { required: "Please select an Action type." },
+
+                    deepLinkPetAction: { required: "Please select a Pet Owner action." },
+                    deepLinkPSPAction: { required: "Please select a PSP action." },
+                    deepLinkBothAction: { required: "Please select a Both action." },
+
+                    externalLink: { required: "External link is required." },
+
+
+                    file: { required: "Please upload an image file." }
+                },
+
+                errorElement: 'p',
+                errorPlacement: function (error, element) {
+                    error.addClass('invalid-feedback');
+                    element.closest('.form-group').append(error);
+                },
+                highlight: function (element) {
+                    $(element).addClass('is-invalid');
+                },
+                unhighlight: function (element) {
+                    $(element).removeClass('is-invalid');
+                }
+            });
+        }
+
+    </script>

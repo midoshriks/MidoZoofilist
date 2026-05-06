@@ -1,0 +1,43 @@
+<div class="d-flex justify-content-between">
+    <% if (preference.inputFieldType==='radio' ) { %>
+        <div
+            class="custom-control flex-1 custom-<%= preference.inputFieldType === 'checkbox' ? 'checkbox' : 'radio' %> p-0">
+            <input type="radio" name="preference-<%= preference.id %>" id="option-<%= option.id %>" disabled>
+            <% } %>
+                <% if (preference.inputFieldType==='checkbox' ) { %>
+                    <div
+                        class="custom-control flex-1 custom-<%= preference.inputFieldType === 'checkbox' ? 'checkbox' : 'radio' %>">
+                        <input class="custom-control-input" type="checkbox" id="option-<%= option.id %>" disabled>
+                        <% } %>
+                            <label for="option-<%= option.id %>"
+                                class="<%= preference.inputFieldType === 'checkbox' ? 'custom-control-label' : 'radio' %>">
+                                <%= option.title %>
+                            </label>
+
+                            <% if (option.isNeedDescription) { %>
+                                <div class="form-group mt-2">
+                                    <label for="desc-<%= option.id %>">
+                                        <%= option.descriptionTitle %>
+                                    </label>
+                                    <textarea id="desc-<%= option.id %>" class="form-control" rows="2"
+                                        placeholder="Enter description..." disabled></textarea>
+                                </div>
+                                <% } %>
+                    </div>
+
+                    <!-- Edit + Delete actions -->
+                    <div>
+                        <span class="btn btn-tool btn-link">
+                            #<%= option.order %>
+                        </span>
+                        <a href="#" class="ajax-modal-btn" data-link="<%= optionEditLink %>">
+                            <i class="fas fa-edit" data-toggle="tooltip" title="Edit the Option"></i>
+                        </a>
+                        <form action="<%= optionDeleteLink %>" method="POST" class="data-form">
+                            <button type="submit" class="confirm ajax-silent btn icon-delete"
+                                title="Delete this option">
+                                <i class="fas fa-trash-alt text-danger"></i>
+                            </button>
+                        </form>
+                    </div>
+        </div>

@@ -1,0 +1,52 @@
+<% const cardClasses=['secondary', 'success' , 'info' , 'warning' ]; %>
+
+  <div class="card-header">
+    <div class="card-tools">
+      <a href="#" data-link="/admin/psp/profiles/sections/create"
+        class="ajax-modal-btn btn btn-sm bg-gradient-secondary">
+        ADD <%= response.singular %>
+      </a>
+    </div>
+  </div>
+
+  <section class="content pb-3" style="height: 80%;">
+    <div class="container-fluid h-100">
+      <% response.sections.forEach(section=> { %>
+        <div class="card card-row card-<%= cardClasses[Math.floor(Math.random() * cardClasses.length)] %>">
+          <%- include('../../components/preference-section/header.ejs', { section,
+            preferenceCreateLink: '/admin/psp/profiles/sections/' + section.id + '/preferences/create' ,
+            sectionEditLink: '/admin/psp/profiles/sections/' + section.id + '/edit' ,
+            sectionDeleteLink: '/admin/psp/profiles/sections/' + section.id + '?_method=DELETE' }) %>
+
+            <div class="card-body">
+              <% section.pspPreferences.forEach(preference=> { %>
+                <div class="card card-info card-outline">
+                  <%- include('../../components/preference-section/preference-header.ejs', { preference,
+                    preferenceOptionsLink: '/admin/psp/profiles/sections/' + section.id + '/preferences/' +
+                    preference.id + '/options/create' , preferenceEditLink: '/admin/psp/profiles/sections/' + section.id
+                    + '/preferences/' + preference.id + '/edit' , preferenceDeleteLink: '/admin/psp/profiles/sections/'
+                    + section.id + '/preferences/' + preference.id + '?_method=DELETE' }) %>
+
+                    <div class="card-body">
+
+                      <%- include('../../components/preference-section/quiz.ejs', { preference}) %>
+
+                        <% if (preference.hasOptions) { %>
+                          <div class="form-group">
+                            <% preference.options.forEach((option, index)=> { %>
+                              <%- include('../../components/preference-section/options.ejs', { preference, option,
+                                optionEditLink: '/admin/psp/profiles/sections/' + section.id + '/preferences/' +
+                                preference.id + '/options/' + option.id + '/edit' ,
+                                optionDeleteLink: '/admin/psp/profiles/sections/' + section.id + '/preferences/' +
+                                preference.id + '/options/' + option.id + '?_method=DELETE' }) %>
+                                <% }); %>
+                          </div>
+                          <% } %>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+        </div>
+        <% }); %>
+    </div>
+  </section>

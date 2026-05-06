@@ -1,0 +1,162 @@
+<%
+    const blog = echoIsDefined(response.blog)
+    const categories = response.categories || []
+    const tags = response.tags || []
+%>
+
+<!-- ================= Title ================= -->
+<div class="form-group">
+    <label for="title">Title</label>
+    <input
+        type="text"
+        name="title"
+        id="title"
+        class="form-control form-control-border border-width-2"
+        value="<%= blog ? blog.title : '' %>"
+        placeholder="Enter blog title"
+    />
+</div>
+
+<!-- ================= Categories ================= -->
+<div class="form-group">
+    <label>Categories</label>
+    <select
+        name="categories"
+        class="form-control"
+        style="width: 100%;"
+    >
+        <% categories.forEach(category => { %>
+            <option
+                value="<%= category.id %>"
+                <%= blog && blog.categories?.some(c => c.id === category.id) ? 'selected' : '' %>
+            >
+                <%= category.title %>
+            </option>
+        <% }) %>
+    </select>
+</div>
+
+<!-- ================= Tags ================= -->
+<div class="form-group">
+    <label>Tags</label>
+    <select
+        name="tags[]"
+        class="form-control select2"
+        multiple="multiple" style="width: 100%;"
+    >
+        <% tags.forEach(tag => { %>
+            <option
+                value="<%= tag.id %>"
+                <%= blog && blog.tags?.some(t => t.id === tag.id) ? 'selected' : '' %>
+            >
+                <%= tag.title %>
+            </option>
+        <% }) %>
+    </select>
+</div>
+
+
+<!-- ================= Publish ================= -->
+<div class="form-group">
+    <div class="custom-control custom-switch">
+        <input
+            type="checkbox"
+            name="isPublished"
+            class="custom-control-input"
+            id="isPublished"
+            <%= blog && blog.isPublished ? 'checked' : '' %>
+        >
+        <label class="custom-control-label" for="isPublished">
+            Published
+        </label>
+    </div>
+</div>
+
+<!-- ================= Content ================= -->
+<div class="form-group">
+    <label for="content">Content</label>
+    <textarea
+        id="summernote"
+        name="content"
+        rows="6"
+        class="form-control form-control-border border-width-2"
+        placeholder="Enter blog content"
+    ><%= blog ? blog.content : '' %>
+
+    </textarea>
+</div>
+
+<!-- ================= Attachment ================= -->
+
+<div class="form-group">
+    <label for="Attachment">Attachment</label>
+    
+    <!-- Preview Box -->
+    <div id="previewBox" class="border rounded p-3 bg-light text-center"
+        style="min-height: 220px; display:flex; align-items:center; justify-content:center;">
+        <% if (blog && blog.attachment) { %>
+            <img src="<%= blog.attachment %>" alt="Preview" id="imagePreview" class="img-fluid rounded"
+                style="max-height: 200px;">
+        <% } else { %>
+            <span class="text-muted">No preview available</span>
+        <% } %>
+    </div>
+    
+
+    <div class="custom-file">
+        <input type="file" name="file" id="fileInput" class="custom-file-input">
+        <label class="custom-file-label" for="fileInput">Choose file</label>
+    </div>
+
+</div>
+
+<!-- ================= Submit ================= -->
+<div class="form-group-lg mt-4"></div>
+
+<% const formId = response.singular.replace(" ", "") + '-form'; %>
+
+<script nonce="<%= nonce %>">
+    formId = "<%= formId %>".replace(" ", "");
+
+    $(function () {
+        $('.select2').select2();
+
+        $("#" + formId).on('submit', function (event) {
+            event.preventDefault();
+            initFormValidation(formId);
+            if ($(this).valid() && $(this).hasClass('ajax-form') == false) {
+                this.submit();
+            }
+        });
+    });
+
+    function initFormValidation(formId) {
+        $("#" + formId).validate({
+            rules: {
+                title: { required: true },
+                content: { required: true },
+                "categories[]": { required: true },
+                "tags[]": { required: true },
+
+            },
+            messages: {
+                title: { required: "Blog title is required." },
+                content: { required: "Blog content is required." },
+                "categories[]": { required: "Select at least one category." },
+                "tags[]": { required: "Select at least one tag." },
+
+            },
+            errorElement: 'p',
+            errorPlacement: function (error, element) {
+                error.addClass('invalid-feedback');
+                element.closest('.form-group').append(error);
+            },
+            highlight: function (element) {
+                $(element).addClass('is-invalid');
+            },
+            unhighlight: function (element) {
+                $(element).removeClass('is-invalid');
+            }
+        });
+    }
+</script>

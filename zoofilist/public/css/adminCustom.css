@@ -1,0 +1,99 @@
+.icon-option {
+    font-size: 24px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .icon-option:hover {
+    background-color: #f0f0f0;
+  }
+
+  .icon-option.selected {
+    border: 2px solid #007bff;
+    background-color: #e7f1ff;
+  }
+
+
+  .field-type-option {
+    padding: 6px 12px;
+    background-color: #f1f1f1;
+    border-radius: 5px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    user-select: none;
+  }
+
+  .field-type-option:hover {
+    background-color: #e0e0e0;
+  }
+
+  .field-type-option.selected {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+  }
+
+.busy {
+  cursor: wait;
+  /*pointer-events: none;*/
+}
+#loading {
+  display: none;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  position: fixed;
+  opacity: 0.85;
+  background-color: #565353;
+  cursor: wait;
+  text-align: center;
+  z-index: 10000000000;
+}
+#loading-image {
+  position: absolute;
+  top: 45%;
+  z-index: 1000000000;
+}
+
+.data-form{
+  display: inline !important;
+}
+
+.icon-delete{
+  padding: 0;
+  color: #fff;
+}
+
+
+.flex-1{
+  flex: 1;
+}
+
+.content-wrapper.kanban .card.card-row .card-body{
+  height: calc(80% - (12px + (1.8rem * 1.2) + .5rem));
+}
+
+
+
+.text-bg-primary{
+  background-color: #0d6efd;
+  color: #fff;
+}
+
+.f-size-008rem{
+  font-size: 0.8rem
+}
+
+.min-height-300 {
+  min-height: 300px;
+}
+
+img.custom-avatar{
+    border-radius: 50%;
+    display: inline;
+    width: 2.5rem;
+}

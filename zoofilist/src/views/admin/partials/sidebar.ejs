@@ -1,0 +1,291 @@
+<!-- begin::Sidebar -->
+<aside class="main-sidebar sidebar-dark-primary elevation-4">
+  <!-- Brand Logo -->
+  <a href="/admin" class="brand-link">
+    <img src="/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image img-circle elevation-3"
+      style="opacity: 0.8" />
+    <span class="brand-text font-weight-light">Zoofilist</span>
+  </a>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <!-- SidebarSearch Form -->
+    <div class="form-inline mt-3">
+      <div class="input-group" data-widget="sidebar-search">
+        <input class="form-control form-control-sidebar" type="search" placeholder="Search" aria-label="Search" />
+        <div class="input-group-append">
+          <button class="btn btn-sidebar">
+            <i class="fas fa-search fa-fw"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar Menu -->
+    <nav class="mt-2">
+      <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+        <!-- Users -->
+        <% if (0) { %>
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <i class="nav-icon fas fa-user-secret"></i>
+              <p>
+                Users
+                <i class="right fas fa-angle-left"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview px-2">
+              <li class="nav-item">
+                <a href="/admin/users" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Supervisors</p>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <% } %>
+
+            <!-- PSP -->
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon fas fa-th"></i>
+                <p>
+                  PSP
+                  <i class="right fas fa-angle-left"></i>
+                </p>
+              </a>
+              <ul class="nav nav-treeview px-2">
+                <li class="nav-item">
+                  <a href="/admin/psp" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Pet caregivers</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="/admin/psp/profiles" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Profile Builder</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="/admin/psp/quiz" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Quiz</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="/admin/psp/insurances" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Insurances</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="/admin/psp/insurance_types" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Insurance Types</p>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Pets -->
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon fas fa-paw"></i>
+                <p>
+                  Pets
+                  <i class="right fas fa-angle-left"></i>
+                </p>
+              </a>
+              <ul class="nav nav-treeview px-2">
+                <li class="nav-item">
+                  <a href="/admin/pets/sections" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Sections</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="/admin/pets/types" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Pet Types</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="/admin/pets/breeds" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Breeds</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="/admin/vaccines" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Vaccines</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="/admin/pets/weightranges" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Weight Ranges</p>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Blogs -->
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon fas fa-blog"></i>
+                <p>
+                  Blogs
+                  <i class="right fas fa-angle-left"></i>
+                </p>
+              </a>
+              <ul class="nav nav-treeview px-2">
+                <li class="nav-item">
+                  <a href="/admin/blogs/blogs" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Blogs</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="/admin/blogs/categories" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Categories</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="/admin/blogs/tags" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Tags</p>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Rating Criteria -->
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon fas fa-star-half-alt"></i>
+                <p>
+                  Rating Criteria
+                  <i class="right fas fa-angle-left"></i>
+                </p>
+              </a>
+              <ul class="nav nav-treeview px-2">
+                <li class="nav-item">
+                  <a href="/admin/rating/criteria" class="nav-link">
+                    <i class="nav-icon fas fa-clipboard-check"></i>
+                    <p>Rating Criteria</p>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Services -->
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon fas fa-cog"></i>
+                <p>
+                  Services
+                  <i class="right fas fa-angle-left"></i>
+                </p>
+              </a>
+              <ul class="nav nav-treeview px-2">
+                <!-- Services -->
+                <li class="nav-item">
+                  <a href="/admin/services" class="nav-link">
+                    <i class="nav-icon fas fa-concierge-bell"></i>
+                    <p>Services</p>
+                  </a>
+                </li>
+
+                <!-- Additional Rates -->
+                <li class="nav-item">
+                  <a href="/admin/additional/rates" class="nav-link">
+                    <i class="nav-icon fas fa-money-bill-wave"></i>
+                    <p>Additional Rates</p>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Settings -->
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon fas fa-cogs"></i>
+                <p>
+                  Settings
+                  <i class="right fas fa-angle-left"></i>
+                </p>
+              </a>
+              <ul class="nav nav-treeview px-2">
+                <!-- App Notifications -->
+                <li class="nav-item">
+                  <a href="/admin/app/notifications" class="nav-link">
+                    <i class="nav-icon fas fa-bullhorn"></i>
+                    <p>App Notifications</p>
+                  </a>
+                </li>
+                <!-- ✨ NEW: Notification Templates -->
+                <li class="nav-item">
+                  <a href="/admin/notification/templates" class="nav-link">
+                    <i class="nav-icon fas fa-envelope-open-text"></i>
+                    <p>Notification Templates</p>
+                  </a>
+                </li>
+                <!-- Feedbacks -->
+                <li class="nav-item">
+                  <a href="/admin/feedbacks" class="nav-link">
+                    <i class="nav-icon fas fa-comments"></i>
+                    <p>Feedbacks</p>
+                  </a>
+                </li>
+
+                <!-- Qr-CodeApp PSP -->
+                <li class="nav-item">
+                  <a href="/qr-download" target="_blank" class="nav-link">
+                    <i class="nav-icon fas fa-qrcode"></i>
+                    <p>QR- Code - APP PSP</p>
+                  </a>
+                </li>
+
+              </ul>
+            </li>
+
+            <!-- Banners -->
+            <li class="nav-item">
+              <a href="/admin/banners" class="nav-link">
+                <i class="nav-icon far fa-image"></i>
+                <p>Banners</p>
+              </a>
+            </li>
+
+            <!-- Services -->
+            <!-- <li class="nav-item">
+              <a href="/admin/services" class="nav-link">
+                <i class="nav-icon fas fa-concierge-bell"></i>
+                <p>Services</p>
+              </a>
+            </li> -->
+      </ul>
+    </nav>
+    <!-- /.sidebar-menu -->
+  </div>
+  <!-- /.sidebar -->
+</aside>
+<!-- end::Sidebar -->
+
+<style>
+  /* السهم وهو مقفول */
+  .nav-item>a .right {
+    transform: rotate(180deg);
+    /* يعكس الاتجاه */
+    transition: transform 0.3s ease;
+  }
+
+  /* السهم وهو مفتوح */
+  .nav-item.menu-open>a .right {
+    transform: rotate(90deg);
+    /* لتحت */
+  }
+</style>

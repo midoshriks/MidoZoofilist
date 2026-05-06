@@ -1,0 +1,188 @@
+<% const template=echoIsDefined(response.template) %>
+
+    <!-- Event Key -->
+    <div class="form-group">
+        <label for="eventKey">Event Key <span class="text-danger">*</span></label>
+        <input type="text" name="eventKey" id="eventKey" class="form-control"
+            value="<%= template ? template.eventKey : '' %>" placeholder="e.g., user_signup, booking_confirmed"
+            <%=template ? 'readonly' : '' %>
+        />
+        <small class="text-muted">Unique identifier for this notification type</small>
+    </div>
+
+    <!-- Channel -->
+    <div class="form-group">
+        <label for="channel">Channel <span class="text-danger">*</span></label>
+        <select name="channel" id="channel" class="form-control" <%=template ? 'disabled' : '' %> >
+            <option value="">-- Select Channel --</option>
+            <option value="email" <%=template && template.channel==='email' ? 'selected' : '' %>>📧 Email</option>
+            <option value="sms" <%=template && template.channel==='sms' ? 'selected' : '' %>>💬 SMS</option>
+            <option value="push" <%=template && template.channel==='push' ? 'selected' : '' %>>🔔 Push</option>
+            <option value="in_app" <%=template && template.channel==='in_app' ? 'selected' : '' %>>📱 In-App</option>
+        </select>
+        <% if (template) { %>
+            <input type="hidden" name="channel" value="<%= template.channel %>">
+            <% } %>
+                <small class="text-muted">Communication channel</small>
+    </div>
+
+    <!-- Language -->
+    <!-- <div class="form-group">
+    <label for="languageCode">Language <span class="text-danger">*</span></label>
+    <select name="languageCode" id="languageCode" class="form-control" <%= template ? 'disabled' : '' %> required>
+        <option value="">-- Select Language --</option>
+        <option value="en" <%= template && template.languageCode === 'en' ? 'selected' : '' %>>🇺🇸 English</option>
+    </select>
+    <% if (template) { %>
+        <input type="hidden" name="languageCode" value="<%= template.languageCode %>">
+    <% } %>
+    <small class="text-muted">Template language</small>
+</div> -->
+
+    <!-- Notification Able Type -->
+    <div class="form-group">
+        <label for="notificationAbleType">Notification Able App</label>
+        <select name="notificationAbleType" id="notificationAbleType" class="form-control">
+            <!-- الخيار الافتراضي -->
+            <option selected value="">Select type</option>
+
+            <!-- خيارات الأنواع المتاحة -->
+            <% (response.notificationAbleTypes || []).forEach(function(item) { %>
+                <option value="<%= item %>" <%=template && template.notificationAbleType===item ? 'selected' : '' %>
+                    >
+                    <%= item %>
+                </option>
+                <% }) %>
+        </select>
+    </div>
+
+    <!-- Subject -->
+    <div class="form-group">
+        <label for="name">Template name <span class="text-danger">*</span></label>
+        <input type="text" name="name" id="name" class="form-control" value="<%= template ? template.name : '' %>"
+            placeholder="tTemplate name!" />
+    </div>
+
+
+
+
+    <!-- Body (only for create) -->
+    <% if (!template) { %>
+        <div class="form-group">
+            <label for="subject">subject </label>
+            <input type="text" name="subject" id="subject" class="form-control"
+                value="<%= template ? template.subject : '' %>" placeholder="e.g., Welcome {{firstName}}!" />
+            <small class="text-muted">Use {{variableName}} for dynamic content</small>
+        </div>
+
+        <div class="form-group">
+            <label for="body">Body <span class="text-danger">*</span></label>
+            <!-- <label for="body">Body / Content <span class="text-danger">*</span></label> -->
+            <textarea name="body" id="body" class="form-control" rows="6"
+                placeholder="Hello {{firstName}}, welcome to Zoofilist!"></textarea>
+            <small class="text-muted">Use {{variableName}} for dynamic variables</small>
+        </div>
+
+        <!-- Variables (only for create) -->
+        <div class="form-group">
+            <label for="variables">Variables (JSON)</label>
+            <!-- <label for="variables">Variables (JSON) - Optional</label> -->
+            <textarea name="variables" id="variables" class="form-control" rows="3"
+                placeholder='{"firstName": "string", "accountId": "number"}'></textarea>
+            <small class="text-muted">Example: {"userName": "string", "bookingId": "number"}</small>
+        </div>
+        <% } %>
+
+            <!-- Helper Text -->
+            <div class="alert alert-info">
+                <h5><i class="icon fas fa-info"></i> Tips:</h5>
+                <ul class="mb-0">
+                    <li><strong>Event Key:</strong> Use names like <code>user_signup</code>,
+                        <code>booking_confirmed</code>
+                    </li>
+                    <li><strong>Variables:</strong> Wrap in double braces: <code>{{userName}}</code></li>
+                </ul>
+            </div>
+
+
+            <div class="form-group-lg mt-4"></div>
+
+            <% const formId=response.singular.replace(" ", "") + '-form'; %>
+
+<script nonce=" <%=nonce %>">
+    const formIdValue = "<%= formId %>".replace(" ", "");
+
+    $(function () {
+        $('.select2').select2();
+
+        $("#" + formIdValue).on('submit', function (event) {
+            event.preventDefault();
+            initFormValidation(formIdValue);
+            if ($(this).valid() && $(this).hasClass('ajax-form') == false) {
+                this.submit();
+            }
+        });
+
+        // Preview variables
+        $('#body, #subject').on('input', function () {
+            highlightVariables($(this));
+        });
+    });
+
+    function highlightVariables(element) {
+        const text = element.val();
+        const variables = text.match(/\{\{([^}]+)\}\}/g);
+        if (variables) {
+            console.log('Found variables:', variables);
+        }
+    }
+
+    function initFormValidation(formId) {
+        const rules = {
+            eventKey: { required: true, minlength: 3 },
+            channel: { required: true },
+            // languageCode: { required: true },
+            name: { required: true, minlength: 3 },
+            notificationAbleType: { required: true }
+        };
+
+        const messages = {
+            eventKey: {
+                required: "Event Key is required.",
+                minlength: "Event Key must be at least 3 characters."
+            },
+            channel: { required: "Please select a channel." },
+            // languageCode: { required: "Please select a language." },
+            name: {
+                required: "Template name is required.",
+                minlength: "Template name must be at least 3 characters."
+            },
+            notificationAbleType: { required: "Please select a notification able type." }
+        };
+
+        const isCreate = "<%= !template ? 'true' : 'false' %>";
+        if (isCreate) {
+            rules.body = { required: true, minlength: 10 };
+            messages.body = {
+                required: "Body is required.",
+                minlength: "Body must be at least 10 characters."
+            };
+        }
+
+        $("#" + formId).validate({
+            rules: rules,
+            messages: messages,
+            errorElement: 'p',
+            errorPlacement: function (error, element) {
+                error.addClass('invalid-feedback');
+                element.closest('.form-group').append(error);
+            },
+            highlight: function (element) {
+                $(element).addClass('is-invalid');
+            },
+            unhighlight: function (element) {
+                $(element).removeClass('is-invalid');
+            }
+        });
+    }
+</script>

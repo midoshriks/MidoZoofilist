@@ -1,0 +1,54 @@
+<div class="card-header">
+    <div class="d-flex justify-content-between">
+        <div class="card-title flex-1">
+            <h5>
+                <% if (preference.icon) { %>
+                    <a href="<%= preference.icon %>" target="_blank">
+                        <img src="<%= preference.icon %>" alt="preference Icon" class="img-size-32 mr-2">
+                    </a>
+                    <% } %>
+                        <%= preference.title %>
+                            <br>
+            </h5>
+            <span>
+                <%= preference.subtitle %>
+            </span>
+            <% if (preference.isMandatory || preference.hasOptions) { %>
+                <ul>
+                    <% if (preference.isMandatory) { %>
+                        <li>
+                            <%= preference.isMandatory ? 'isMandatory' : '' %>
+                        </li>
+                        <% } if (preference.hasOptions) { %>
+                            <li>
+                                <%= preference.hasOptions ? 'hasOptions' : '' %>
+                            </li>
+                            <% } if (preference.isSingleSelection) { %>
+                                <li>
+                                    <%= preference.isSingleSelection ? 'isSingleSelection' : '' %>
+                                </li>
+                                <% } %>
+                </ul>
+                <% } %>
+        </div>
+        <div class="card-tools">
+            <a href="#" class="btn btn-tool btn-link">#<%= preference.order %></a>
+            <% if (preference.hasOptions) { %>
+                <a href="#" class="ajax-modal-btn" data-link="<%= preferenceOptionsLink %>">
+                    <i data-toggle="tooltip" data-placement="top" title="Add an Option to the Preference"
+                        class="fas fa-plus"></i>
+                </a>
+                <% } %>
+                    <a href="#" class="ajax-modal-btn" data-link="<%= preferenceEditLink %>">
+                        <i class="fas fa-edit" data-toggle="tooltip" data-placement="top"
+                            title="Edit the Preference"></i>
+                    </a>
+                    <form action="<%= preferenceDeleteLink %>" method="POST" class="data-form">
+                        <button type="submit" class="confirm ajax-silent btn icon-delete" title="Destroy The preference"
+                            data-toggle="tooltip" data-placement="top">
+                            <i class="fas fa-trash-alt" style="color: red;"></i>
+                        </button>
+                    </form>
+        </div>
+    </div>
+</div>

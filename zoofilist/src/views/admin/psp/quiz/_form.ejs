@@ -1,0 +1,157 @@
+<% const quiz_question = echoIsDefined(response.quiz_question) %>
+
+<div class="form-group">
+    <label for="questionText">Question Text</label>
+    <input
+        type="text"
+        name="questionText"
+        id="questionText"
+        class="form-control form-control-border border-width-2"
+        value="<%= quiz_question ? quiz_question.questionText : '' %>"
+        placeholder="Enter the quiz question"
+        required
+    />
+</div>
+
+<div class="form-group">
+    <label for="answer1">Answer 1</label>
+    <input
+        type="text"
+        name="answer1"
+        id="answer1"
+        class="form-control form-control-border border-width-2"
+        value="<%= quiz_question ? quiz_question.answer1 : '' %>"
+        placeholder="Enter first answer"
+        required
+    />
+</div>
+
+<div class="form-group">
+    <label for="answer2">Answer 2</label>
+    <input
+        type="text"
+        name="answer2"
+        id="answer2"
+        class="form-control form-control-border border-width-2"
+        value="<%= quiz_question ? quiz_question.answer2 : '' %>"
+        placeholder="Enter second answer"
+        required
+    />
+</div>
+
+<div class="form-group">
+    <label for="answer3">Answer 3</label>
+    <input
+        type="text"
+        name="answer3"
+        id="answer3"
+        class="form-control form-control-border border-width-2"
+        value="<%= quiz_question ? quiz_question.answer3 : '' %>"
+        placeholder="Enter third answer"
+        required
+    />
+</div>
+
+<div class="form-group">
+    <label for="answer4">Answer 4</label>
+    <input
+        type="text"
+        name="answer4"
+        id="answer4"
+        class="form-control form-control-border border-width-2"
+        value="<%= quiz_question ? quiz_question.answer4 : '' %>"
+        placeholder="Enter fourth answer"
+        required
+    />
+</div>
+
+
+<div class="form-group">
+    <label for="correctAnswer">Correct Answer</label>
+        <!-- <select class="select2" multiple="multiple" data-placeholder="Select Answer" style="width: 100%;"
+        name="correctAnswer" id="correctAnswer"> -->
+        <select class="form-control" data-placeholder="Select Answer" style="width: 100%;"
+        name="correctAnswer" id="correctAnswer">
+        <option value="">Select correct answer</option>
+        <option value="answer1" <%= quiz_question && quiz_question.correctAnswer === 'answer1' ? 'selected' : '' %>>Answer 1</option>
+        <option value="answer2" <%= quiz_question && quiz_question.correctAnswer === 'answer2' ? 'selected' : '' %>>Answer 2</option>
+        <option value="answer3" <%= quiz_question && quiz_question.correctAnswer === 'answer3' ? 'selected' : '' %>>Answer 3</option>
+        <option value="answer4" <%= quiz_question && quiz_question.correctAnswer === 'answer4' ? 'selected' : '' %>>Answer 4</option>
+    </select>
+</div>
+
+
+
+<div class="form-group">
+    <label for="customFile">Icon</label>
+
+    <% if (quiz_question && quiz_question.imageUrl) { %>
+        <div style="margin-bottom:10px;">
+            <img src="<%= quiz_question.imageUrl %>" 
+                alt="Current Background" 
+                style="max-width: 200px; border:1px solid #ccc; padding:5px;">
+        </div>
+    <% } %>
+    <div class="custom-file">
+        <input type="file" name="file" id="customFile" class="custom-file-input">
+        <label class="custom-file-label" for="customFile">Choose file</label>
+    </div>
+
+    <input type="hidden" name="imageUrl" value="<%= quiz_question ? quiz_question.imageUrl : '' %>">
+</div>
+
+
+
+<!-- Submit Button -->
+<div class="form-group-lg mt-4"></div>
+
+<% const formId = response.singular.replace(" ", "") + '-form'; %>
+
+<script nonce="<%= nonce %>">
+    formId = "<%= formId %>".replace(" ", "");
+
+    $(function () {
+        $('.select2').select2();
+
+        $("#" + formId).on('submit', function (event) {
+            event.preventDefault();
+            initFormValidation(formId);
+
+            if ($(this).valid()) {
+                this.submit();
+            }
+        });
+    });
+
+    function initFormValidation(formId) {
+        $("#" + formId).validate({
+            rules: {
+                questionText: { required: true },
+                answer1: { required: true },
+                answer2: { required: true },
+                answer3: { required: true },
+                answer4: { required: true },
+                correctAnswer: { required: true }
+            },
+            messages: {
+                questionText: { required: "Question text is required." },
+                answer1: { required: "Answer 1 is required." },
+                answer2: { required: "Answer 2 is required." },
+                answer3: { required: "Answer 3 is required." },
+                answer4: { required: "Answer 4 is required." },
+                correctAnswer: { required: "Please select the correct answer." }
+            },
+            errorElement: 'span',
+            errorPlacement: function (error, element) {
+                error.addClass('invalid-feedback');
+                element.closest('.form-group').append(error);
+            },
+            highlight: function (element) {
+                $(element).addClass('is-invalid');
+            },
+            unhighlight: function (element) {
+                $(element).removeClass('is-invalid');
+            }
+        });
+    }
+</script>

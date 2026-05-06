@@ -1,0 +1,161 @@
+<section class="content">
+    <div class="container-fluid">
+
+        <!-- Header Counter -->
+        <div class="row mb-3">
+            <div class="col-12">
+                <div class="small-box bg-info">
+                    <div class="inner">
+                        <h3 id="pspTotalCount">
+                            <%= response.totalCount || 0 %>
+                        </h3>
+                        <small><%= response.title || 'Pet Caregivers' %></small>
+                    </div>
+                    <div class="icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <div class="small-box bg-success">
+                    <div class="inner">
+                        <h3><%= response.summary?.completed || 0 %></h3>
+                        <p>Completed Accounts</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-check-circle"></i></div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="small-box bg-danger">
+                    <div class="inner">
+                        <h3><%= response.summary?.uncompleted || 0 %></h3>
+                        <p>Uncompleted Accounts</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-times-circle"></i></div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="small-box bg-primary">
+                    <div class="inner">
+                        <h3><%= response.summary?.real || 0 %></h3>
+                        <p>Real Accounts</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-user"></i></div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="small-box bg-warning">
+                    <div class="inner">
+                        <h3><%= response.summary?.test || 0 %></h3>
+                        <p>Test Accounts</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-code"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Filters</h3>
+            </div>
+            <div class="card-body">
+                <form id="filterForm" method="GET" action="/admin/psp">
+                    <div class="row">
+
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="fromDate">Account Created From</label>
+                                <input type="date" name="fromDate" id="fromDate" class="form-control"
+                                    value="<%= response.filters?.fromDate || '' %>">
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 ">
+                            <div class="form-group">
+                                <label for="toDate">Account Created To</label>
+                                <input type="date" name="toDate" id="toDate" class="form-control"
+                                    value="<%= response.filters?.toDate || '' %>">
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label for="isTest">Account Type</label>
+                                <select name="isTest" id="isTest" class="form-control">
+                                    <option value="">All</option>
+                                    <option value="false" <%= response.filters?.isTest === 'false' ? 'selected' : '' %>>Real</option>
+                                    <option value="true" <%= response.filters?.isTest === 'true' ? 'selected' : '' %>>Test</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2 d-flex align-items-end">
+                            <div class="form-group w-100">
+                                <button type="submit" class="btn btn-primary btn-block">
+                                    Apply Filters
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2 d-flex align-items-end">
+                            <div class="form-group w-100">
+                                <a href="/admin/psp" class="btn btn-default btn-block">
+                                    Reset
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- PSP Table -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="d-inline-block">
+                            <%= response.subtitle || 'Pet caregivers' %>
+                        </h3>
+                    </div>
+
+                    <div class="card-body">
+                        <table id="PspAccountsTable" class="table table-striped projects">
+                            <thead>
+                                <tr>
+                                    <th style="width: 1%">#</th>
+                                    <th class="text-center">Name</th>
+                                    <th class="text-center">Contact Details</th>
+                                    <th class="text-center">Profile Progress</th>
+                                    <th class="text-center">Status</th>
+                                    <th class="text-center"></th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                            <tfoot>
+                                <tr>
+                                    <th style="width: 1%">#</th>
+                                    <th class="text-center">Name</th>
+                                    <th class="text-center">Contact Details</th>
+                                    <th class="text-center">Profile Progress</th>
+                                    <th class="text-center">Status</th>
+                                    <th class="text-center"></th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<% customScripts.push(` <script src="/js/views/psp.index.js">
+    </script>`);
+    %>

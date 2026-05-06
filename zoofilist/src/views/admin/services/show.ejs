@@ -1,0 +1,37 @@
+<!-- Main content -->
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+
+
+
+
+            <div class="col-12 mt-4">
+                <%- include('criteria/index.ejs', { criteria : response.service?.criteria, serviceId:
+                    response.service?.id }) %>
+            </div>
+            
+            <% if (response.service?.hasAdditionalRate) { %>
+                <div class="col-12 mt-4">
+                    <%- include('additional_rates/index.ejs', { 
+                        additionalRates: response.service?.additionalRateServices || [],
+                        serviceId: response.service?.id 
+                    }) %>
+                </div>
+            <% } %>
+
+
+            <div class="col-12">
+                <%- include('slots/index.ejs', { slots : response.service?.slots }) %>
+            </div>
+
+            <div class="col-12 mt-4">
+                <%- include('preferences/index.ejs', { sections : response.service?.sections, serviceId:
+                    response.service?.id }) %>
+            </div>
+
+
+
+        </div>
+    </div>
+</section>

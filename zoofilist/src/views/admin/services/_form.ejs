@@ -1,0 +1,133 @@
+<% const service=echoIsDefined(response.service) %>
+
+    <div class="form-group">
+        <label for="title">Title</label>
+        <input type="text" name="title" id="title" class="form-control form-control-border border-width-2"
+            value="<%= service ? service.title : '' %>" placeholder="Enter the Title" />
+    </div>
+
+    <div class="form-group">
+        <label for="subtitle">Subtitle</label>
+        <input type="text" name="subtitle" id="subtitle" class="form-control form-control-border border-width-2"
+            value="<%= service ? service.subtitle : '' %>" placeholder="Enter the Subtitle" />
+    </div>
+
+    <div class="form-group">
+        <label for="infoTitle">Info Title</label>
+        <input type="text" name="infoTitle" id="infoTitle" class="form-control form-control-border border-width-2"
+            value="<%= service ? service.infoTitle : '' %>" placeholder="Enter the Info Title" />
+    </div>
+
+    <div class="form-group">
+        <label for="infoDescription">Info Description</label>
+        <textarea name="infoDescription" id="infoDescription" class="form-control form-control-border border-width-2"
+            placeholder="Enter the Info Description"><%= service ? service.infoDescription : '' %></textarea>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                <label for="AdditionalRate">Additional Rate</label>
+                <select name="hasAdditionalRate" class="custom-select" id="AdditionalRate">
+                    <option value="true" <%=service && service.hasAdditionalRate ? 'selected' : '' %>>Yes</option>
+                    <option value="false" <%=service && !service.hasAdditionalRate ? 'selected' : '' %>>No</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="form-group">
+                <label for="Position">Position</label>
+                <input type="number" name="position" id="position"
+                    class="form-control form-control-border border-width-2"
+                    value="<%= service ? service.position : 100 %>"
+                    placeholder="Enter the Position (lower numbers appear first)" min="0" />
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="form-group">
+                <label for="Status">Status</label>
+                <select name="status" class="custom-select" id="status">
+                    <option value="active" <%=service && service.status=='active' ? 'selected' : '' %>>Active</option>
+                    <option value="inactive" <%=service && service.status=='inactive' ? 'selected' : '' %>>Inactive
+                    </option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        <label for="customFile">Icon</label>
+
+        <% if (service) { %>
+
+            <!-- Preview Box -->
+            <div id="previewBox" class="border rounded p-3 bg-light text-center"
+                style="min-height: 220px; display:flex; align-items:center; justify-content:center;">
+
+                <% if (service) { %>
+                    <img src="<%= service.icon %>" alt="Preview" id="imagePreview" class="img-fluid rounded"
+                        style="max-height: 200px;">
+                    <% } else { %>
+                        <span class="text-muted">No preview available</span>
+                        <% } %>
+            </div>
+            <% } %>
+
+                <div class="custom-file">
+                    <input type="file" name="file" id="customFile" class="custom-file-input">
+                    <label class="custom-file-label" for="customFile">Choose file</label>
+                </div>
+
+    </div>
+
+
+
+    <!-- Submit Button -->
+    <div class="form-group-lg mt-4"></div>
+
+    <% const formId=response.singular.replace(" ", "") + '-form'; %>
+
+<script nonce=" <%=nonce %>">
+    formId = "<%= formId %>".replace(" ", "");
+
+    $(function () {
+        $('.select2').select2();
+
+        $("#" + formId).on('submit', function (event) {
+            event.preventDefault();
+            initFormValidation(formId);
+
+            if ($(this).valid()) {
+                this.submit();
+            }
+        });
+    });
+
+    function initFormValidation(formId) {
+        $("#" + formId).validate({
+            rules: {
+                title: { required: true },
+                subtitle: { required: true },
+            },
+            messages: {
+                title: { required: "Service Title text is required." },
+                subtitle: { required: "Service Subtitle text is required." },
+            },
+            errorElement: 'p',
+            errorPlacement: function (error, element) {
+                error.addClass('invalid-feedback');
+                element.closest('.form-group').append(error);
+            },
+            highlight: function (element) {
+                $(element).addClass('is-invalid');
+            },
+            unhighlight: function (element) {
+                $(element).removeClass('is-invalid');
+            }
+        });
+    }
+</script>

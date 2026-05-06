@@ -1,0 +1,232 @@
+    <!-- breadcrumb-area -->
+    <section class="breadcrumb__area fix">
+    <div class="container">
+        <div class="row align-items-end">
+        <div class="col-lg-8">
+            <div class="breadcrumb__content">
+            <h3 class="title">Our Latest Blogs</h3>
+            <nav class="breadcrumb">
+                <span property="itemListElement" typeof="ListItem">
+                <a href="/">Home</a>
+                </span>
+                <span class="breadcrumb-separator"
+                ><i class="flaticon-right-arrow-angle"></i
+                ></span>
+                <span property="itemListElement" typeof="ListItem">All Blogs</span>
+            </nav>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="breadcrumb__img">
+            <img
+                src="/assets/img/images/breadcrumb_img.png"
+                alt="img"
+                data-aos="fade-left"
+                data-aos-delay="800"
+            />
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="breadcrumb__shape-wrap">
+        <img
+        src="/assets/img/images/breadcrumb_shape01.png"
+        alt="img"
+        data-aos="fade-down-right"
+        data-aos-delay="400"
+        />
+        <img
+        src="/assets/img/images/breadcrumb_shape02.png"
+        alt="img"
+        data-aos="fade-up-left"
+        data-aos-delay="400"
+        />
+    </div>
+    </section>
+    <!-- breadcrumb-area-end -->
+
+    <!-- blog-area -->
+    <section class="blog__area pt-100 pb-100">
+    <div class="container">
+        <div class="row">
+        <div class="col-xl-9 col-lg-8 order-0 order-lg-2">
+            <div class="row">
+                <% response.blogs.forEach(blog => { %>
+                <div class="col-md-6">
+                    <div
+                    class="blog__post-item-three blog__post-item-five shine-animate-item"
+                    >
+                    <div
+                        class="blog__post-thumb-three blog__post-thumb-five shine-animate"
+                    >
+                        <a href="/blogs/<%= blog.id %>/blog-details"
+                        >
+                        <img alt="img"
+                                    src="<%= blog?.attachment || '/assets/img/blog/blog_details_img.jpg' %>">
+                        </a>
+                        <ul class="list-wrap blog__post-tag blog__post-tag-two">
+                            <% blog.categories.forEach((cat, index) => { %>
+                                <% if (index < 2) { %>
+                                    <li>
+                                        <a href="/blogs/<%= blog.id %>/blog-details">
+                                            <%= cat.title %>
+                                        </a>
+                                    </li>
+                                <% } %>
+                            <% }) %>
+                        </ul>
+                    </div>
+                    <div class="blog__post-content-three">
+                        <div class="blog__post-meta">
+                        <ul class="list-wrap">
+                            <%
+                                const date = new Date(blog.publishedAt);
+                                const day = date.getDate();
+
+                                function daySuffix(d) {
+                                    if (d > 3 && d < 21) return 'th';
+                                    switch (d % 10) {
+                                    case 1: return 'st';
+                                    case 2: return 'nd';
+                                    case 3: return 'rd';
+                                    default: return 'th';
+                                    }
+                                }
+
+                                const formattedDate =
+                                    day + daySuffix(day) + ' ' +
+                                    date.toLocaleString('en-US', { month: 'short' }) +
+                                    ', ' + date.getFullYear();
+                                %>
+
+                                <li>
+                                <i class="flaticon-calendar"></i>
+                                <%= formattedDate %>
+                                </li>
+
+                            <li>
+                            <i class="flaticon-user"></i>by
+                            <a href="/blogs/<%= blog.id %>/blog-details">admin</a>
+                            </li>
+                        </ul>
+                        </div>
+                        <h2 class="title">
+                        <a href="/blogs/<%= blog.id %>/blog-details">
+                            <%- blog.title.replace(/<[^>]*>/g, '')      
+                                .split(' ')                        
+                                .slice(0, 7)                      
+                                .join(' ')                         
+                                + '...' %>
+                        </a>
+                        </h2>
+                        <p>
+                        <%- blog.content
+                                .replace(/<[^>]*>/g, '')          // تشيل كل الـ HTML
+                                .split(' ')                        // تقسم النص لكلمات
+                                .slice(0, 40)                      // تاخد أول 20 كلمة
+                                .join(' ')                         // تعيدهم كسطر واحد
+                                + '...'                             // تضيف ... لو محتاج
+                        %>
+                        </p>
+
+                        <a href="/blogs/<%= blog.id %>/blog-details" class="btn"
+                        >Read More
+                        <img
+                            src="/assets/img/icon/right_arrow.svg"
+                            alt=""
+                            class="injectable"
+                        /></a>
+                    </div>
+                    </div>
+                </div>
+                <% }) %>
+            </div>
+
+
+        </div>
+
+        <div class="col-xl-3 col-lg-4">
+            <aside class="blog-sidebar">
+            <!-- <div class="blog-widget">
+                <h4 class="widget-title">Search</h4>
+                <div class="sidebar-search-form">
+                <form action="#">
+                    <input type="text" placeholder="Type Keywords. . ." />
+                    <button type="submit"><i class="flaticon-loupe"></i></button>
+                </form>
+                </div>
+            </div> -->
+            <!-- <div class="blog-widget">
+                <h4 class="widget-title">Categories</h4>
+                <div class="sidebar-cat-list">
+                <ul class="list-wrap">
+                    <% response.categoriesblogs.forEach(category => { %>
+                        <li><a href="#"><%= category.title %></a></li>
+                    <% }) %>
+                </ul>
+                </div>
+            </div> -->
+
+            <div class="blog-widget">
+                <h4 class="widget-title">Recent Post</h4>
+
+                <div class="rc-post-wrap">
+                <% response.blogs.forEach((blog, index) => { %>
+                    <% if (index < 5) { %>
+                    <div class="rc-post-item">
+                        <div class="thumb">
+                        <a href="/blogs/<%= blog.id %>/blog-details"
+                            ><img src="<%= blog?.attachment || '/assets/img/blog/blog_details_img.jpg' %>" alt="img"
+                        /></a>
+                        </div>
+                        <div class="content">
+                        <h4 class="title">
+                            <a href="/blogs/<%= blog.id %>/blog-details"
+                            ><%= blog.title %></a
+                            >
+                        </h4>
+                                                    <%
+                                const date = new Date(blog.publishedAt);
+                                const day = date.getDate();
+
+                                function daySuffix(d) {
+                                    if (d > 3 && d < 21) return 'th';
+                                    switch (d % 10) {
+                                    case 1: return 'st';
+                                    case 2: return 'nd';
+                                    case 3: return 'rd';
+                                    default: return 'th';
+                                    }
+                                }
+
+                                const formattedDate =
+                                    day + daySuffix(day) + ' ' +
+                                    date.toLocaleString('en-US', { month: 'short' }) +
+                                    ', ' + date.getFullYear();
+                                %>
+                        <span class="date" >
+                            <i class="flaticon-calendar"></i><%= formattedDate %>
+                        </span>
+                        </div>
+                    </div>
+                    <% } %>
+                <% }) %>
+                </div>
+            </div>
+
+            <div class="blog-widget">
+                <h4 class="widget-title">Tags</h4>
+                <div class="sidebar-tag-list">
+                <ul class="list-wrap">
+                    <% response.tagsblogs.forEach(tag => { %>
+                        <li><a href="/blogs/tag/<%= tag.id %>"><%= tag.title %></a></li>
+                    <% }) %>
+                </ul>
+                </div>
+            </div>
+            </aside>
+        </div>
+        </div>
+    </div>
+    </section>
+    <!-- blog-area-end -->

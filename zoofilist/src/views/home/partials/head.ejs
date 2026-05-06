@@ -1,0 +1,128 @@
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Zoofilist</title>
+    <meta name="description" content="Zoofilist">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+          
+    <link rel="shortcut icon" type="image/x-icon" href="/assets/img/favicon.png">
+    <!-- Place favicon.ico in the root directory -->
+
+    <!-- CSS here -->
+    <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/css/animate.min.css">
+    <link rel="stylesheet" href="/assets/css/magnific-popup.css">
+    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css">
+    <link rel="stylesheet" href="/assets/css/flaticon_pet_care.css">
+    <link rel="stylesheet" href="/assets/css/odometer.css">
+    <link rel="stylesheet" href="/assets/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="/assets/css/select2.min.css">
+    <link rel="stylesheet" href="/assets/css/jquery-ui.css">
+    <link rel="stylesheet" href="/assets/css/aos.css">
+    <link rel="stylesheet" href="/assets/css/default.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+
+
+    <!-- Google Tag Manager -->
+    <script>
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({
+                'gtm.start': new Date().getTime(),
+                event: 'gtm.js'
+            });
+            var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s),
+                dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-PD5H72TH');
+
+
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <style>
+    /* ===== Banner Container ===== */
+    .app-banner {
+        position: fixed;
+        bottom: 20px;  /* خليها شويه فوق الحافة */
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: 480px;  /* عرض مناسب للشاشات */
+        width: 90%;
+        background: rgba(0, 0, 0, 0.7); /* خلفية شفافة */
+        color: #fff;
+        padding: 12px 16px;
+        display: none;
+        z-index: 9999;
+        border-radius: 16px;  /* زوايا دائرية */
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        backdrop-filter: blur(6px); /* تأثير بلور خفيف */
+    }
+
+    /* ===== Banner Content ===== */
+    .app-banner .banner-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    /* ===== Buttons Container ===== */
+    .app-banner .buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    /* ===== Buttons Style ===== */
+    .app-banner button {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 12px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+    }
+
+    /* Open App Button */
+    #btnOpenApp {
+        background: #28a745;
+        color: white;
+    }
+
+    #btnOpenApp:hover {
+        background: #218838;
+    }
+
+    /* Continue on Web Button */
+    #btnCloseBanner {
+        background: rgba(255, 255, 255, 0.2);
+        color: #fff;
+        backdrop-filter: blur(4px);
+    }
+
+    #btnCloseBanner:hover {
+        background: rgba(255, 255, 255, 0.35);
+    }
+
+    /* ===== Button Icons ===== */
+    .app-banner button img {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* ===== Text ===== */
+    .app-banner span {
+        font-size: 15px;
+        font-weight: 500;
+    }
+    </style>
+</head>

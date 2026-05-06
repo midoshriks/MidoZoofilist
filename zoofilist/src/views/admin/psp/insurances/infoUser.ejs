@@ -1,0 +1,100 @@
+<!-- Main content -->
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="d-inline-block">
+                            <%= response.subtitle %>
+                        </h3>
+
+                        <!-- <% if (can(user, 'create-pet-section' )) { %>
+                            <a href="#" data-link="/admin/vaccines/create"
+                                class="ajax-modal-btn btn btn-sm bg-gradient-secondary float-right">
+                                ADD a <%= response.singular %>
+                            </a>
+                        <% } %> -->
+
+                    </div>
+                    <!-- /.card-header -->
+                    <div class="card-body">
+                        <table id="<%= response.plural %>Table" class="table  table-striped projects">
+                            <thead>
+                                <tr>
+                                    <th style="width: 1%;">#</th>
+                                    <th style="width: 8%">Name</th>
+                                    <th style="width: 8%" class="text-center">Email</th>
+                                    <th style="width: 8%" class="text-center">Phone</th>
+                                    <th style="width: 20%"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% response.insuranceuser.forEach((user, index)=> { %>
+                                    <tr>
+                                        <td>
+                                            <%= index + 1 %>
+                                        </td>
+                                        <td class="project-state">
+                                             <%= user.psp ? user.psp.firstName : '-' %>
+                                        </td>
+                                        <td class="project-state">
+                                            <%= user.email %>
+                                        </td>
+                                        <td class="project-state">
+                                            <%= user.phoneNumber%>
+                                        </td>
+
+                                        <!-- <td class="project-actions text-right">
+                                            <a href="#" class="btn btn-info btn-sm ajax-modal-btn"
+                                                data-link="/admin/vaccines/<%= user.id %>/edit">
+                                                <i class="fas fa-pencil-alt"></i>
+                                                Edit
+                                            </a>
+                                            <form
+                                                action="/admin/vaccines/<%= user.id %>?_method=DELETE"
+                                                method="POST" class="data-form">
+                                                <button type="submit"
+                                                    class="confirm ajax-silent btn btn-danger btn-sm"
+                                                    title="Destroy <%= user.title %>"
+                                                    data-toggle="tooltip" data-placement="top">
+                                                        <i class="fas fa-trash"></i>
+                                                Delete
+                                                </button>
+                                            </form>
+                                        </td> -->
+                                    </tr>
+                                    <% }); %>
+                            <tfoot>
+                                <tr>
+                                    <th style="width: 1%;">#</th>
+                                    <th style="width: 8%">Name</th>
+                                    <th style="width: 8%" class="text-center">Email</th>
+                                    <th style="width: 8%" class="text-center">Phone</th>
+                                    <th style="width: 20%"></th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <!-- /.card-body -->
+                </div>
+                <!-- /.card -->
+            </div>
+            <!-- /.col -->
+        </div>
+        <!-- /.row -->
+    </div>
+    <!-- /.container-fluid -->
+</section>
+
+<!-- Page specific script -->
+<% footerScripts.push(` <!-- Page specific script -->
+    <script nonce="` + nonce + `">
+        $(function () {
+            $("#` + response.plural + `Table").DataTable({
+                "responsive": true, "lengthChange": false, "autoWidth": false,
+                "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
+            }).buttons().container().appendTo('#` + response.plural + `Table_wrapper .col-md-6:eq(0)');
+        });
+    </script>`);
+    %>

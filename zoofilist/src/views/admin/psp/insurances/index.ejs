@@ -1,0 +1,172 @@
+<!-- Main content -->
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="d-inline-block">
+                            <%= response.subtitle %>
+                        </h3>
+
+                        <!-- <% if (can(user, 'create-pet-section' )) { %>
+                            <a href="#" data-link="/admin/psp/insurances/create"
+                                class="ajax-modal-btn btn btn-sm bg-gradient-secondary float-right">
+                                ADD a <%= response.singular %>
+                            </a>
+                        <% } %> -->
+
+                    </div>
+                    <!-- /.card-header -->
+                    <div class="card-body">
+                        <table id="<%= response.plural %>Table" class="table  table-striped projects">
+                            <thead>
+                                <tr>
+                                    <th style="width: 1%">#</th>
+                                    <th class="text-center">PSP Details</th>
+                                    <th class="text-center">Insurance Reference</th>
+                                    <th class="text-center">Provided Name</th>
+                                    <th class="text-center">Insurance Type</th>
+                                    <th class="text-center">Insurance Document</th>
+                                    <th class="text-center">Status</th>
+                                    <th class="text-center"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% response.insurances.forEach((insurance, index)=> { %>
+                                    <tr>
+                                        <td>
+                                            <%= index + 1 %>
+                                        </td>
+                                        <td class="project-state display-flex flex-column">
+                                            
+                                            name: <%= insurance.psp.lastName %>,
+                                            <%= insurance.psp.firstName %>
+                                            <br>
+                                            email: <%= insurance.psp?.user?.email %>
+                                            <br>
+                                            phone: <%= insurance.psp?.user?.phoneNumber %>
+                                        </td>
+
+                                        <td class="project-state">
+                                            <%= insurance.insuranceRefNumber %>
+                                        </td>
+
+                                        <td class="project-state">
+                                            <%= insurance.providerName %>
+                                        </td>
+
+
+                                        <!-- <td class="project-state">
+                                            <%= new Date(insurance.startDate).toISOString().split('T')[0] %> - 
+                                            <%= new Date(insurance.expirationDate).toISOString().split('T')[0] %>
+                                        </td> -->
+
+                                        <% const isExpired=new Date(insurance.expirationDate) < new Date(); %>
+
+                                            <td class="project-state">
+                                                <%= insurance.insuranceType.title %>
+                                                    <br>
+
+                                                    <span class="badge bg-success">
+                                                        <!-- Start Date -->
+                                                        <!-- <br> -->
+                                                        <%= new Date(insurance.startDate).toISOString().split('T')[0] %>
+                                                    </span>
+
+                                                    <span class="mx-1">→</span>
+
+                                                    <span class="badge <%= isExpired ? 'bg-danger' : 'bg-warning' %>">
+                                                        <!-- End Date -->
+                                                        <!-- <br> -->
+                                                        <%= new
+                                                            Date(insurance.expirationDate).toISOString().split('T')[0]
+                                                            %>
+                                                    </span>
+                                            </td>
+
+                                            <td class="project-state">
+                                                <% if (insurance.documentPath) { %>
+                                                    <div class="col-md-12">
+                                                        <a href="<%= insurance.documentPath %>" target="_blank" rel="noopener">
+                                                            <i class="fa fa-file fa-2x" style="color:#198754"></i>
+                                                        </a>
+                                                    </div>
+                                                <% } %>
+                                            </td>
+
+                                            <td>
+                                                <% if (insurance.status==='pending' ) { %>
+                                                    <span class="badge bg-warning">Pending</span>
+                                                    <% } else if (insurance.status==='verified' ) { %>
+                                                        <span class="badge bg-success">Verified</span>
+                                                        <% } else if (insurance.status==='rejected' ) { %>
+                                                            <span class="badge bg-danger">Rejected</span>
+                                                            <% } %>
+                                            </td>
+
+                                            <td>
+                                                <% if (insurance.status=='rejected' || insurance.status=='pending' ) {
+                                                    %>
+                                                    <form action="/admin/psp/insurances/<%= insurance.id %>?_method=PUT"
+                                                        method="POST" class="data-form">
+                                                        <input type="hidden" name="status" id="status" value="Verified">
+                                                        <button type="submit"
+                                                            class="confirm ajax-silent btn btn-success btn-sm"
+                                                            title="Confirm Verified"
+                                                            data-content="Are you sure you want to verify this insurance?"
+                                                            data-type="green">
+                                                            <i class="fas fa-check"></i> Verified
+                                                        </button>
+                                                    </form>
+
+                                                    <% } %>
+
+                                                        <% if (insurance.status=='verified' ||
+                                                            insurance.status=='pending' ) { %>
+                                                            <form
+                                                                action="/admin/psp/insurances/<%= insurance.id %>?_method=PUT"
+                                                                method="POST" class="data-form">
+                                                                <input type="hidden" name="status" id="status"
+                                                                    value="rejected">
+
+                                                                <button type="submit"
+                                                                    class="confirm ajax-silent btn btn-danger btn-sm"
+                                                                    title="Confirm  Rejected"
+                                                                    data-content="Are you sure you want to reject this insurance?">
+                                                                    <i class="fas fa-times"></i> Rejected
+                                                                </button>
+                                                            </form>
+                                                            <% } %>
+                                            </td>
+
+                                    </tr>
+                                    <% }); %>
+                            <tfoot>
+                                <tr>
+                                    <th style="width: 1%">#</th>
+                                    <th class="text-center">PSP Details</th>
+                                    <th class="text-center">Insurance Reference</th>
+                                    <th class="text-center">Provided Name</th>
+                                    <th class="text-center">Insurance Type</th>
+                                    <th class="text-center">Insurance Document</th>
+                                    <th class="text-center">Status</th>
+                                    <th class="text-center"></th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Page specific script -->
+<% footerScripts.push( '<script>' + '$(function () {' + '    $("#' + response.plural + 'Table").DataTable({'
+    + '        "responsive": true,' + '        "lengthChange": false,' + '        "autoWidth": false,'
+    + '        "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]'
+    + '    }).buttons().container().appendTo("#' + response.plural + 'Table_wrapper .col-md-6:eq(0)");' + ''
+    + '    $("#' + response.plural + 'Table").on("click", ".dropdown-toggle", function (e) {'
+    + '        e.stopPropagation();' + '        var dropdown = new bootstrap.Dropdown(this);'
+    + '        dropdown.toggle();' + '    });' + '});' + '</script>' ); %>

@@ -1,0 +1,268 @@
+<% const section=echoIsDefined(response.section) %>
+    <% const cardClasses=['secondary', 'success' , 'info' , 'warning' ]; %>
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="d-inline-block">
+                                    <%= response.subtitle %>
+                                </h3>
+                                <% if (can(user, 'create-user' )) { %>
+                                    <a href="#" data-link="/admin/pets/sections/<%= section.id %>/information/create"
+                                        class="ajax-modal-btn btn btn-sm bg-gradient-secondary float-right">
+                                        ADD <%= response.singular %>
+                                    </a>
+                                    <% } %>
+                            </div>
+                            <!-- /.card-header -->
+                            <div class="card-body">
+                                <div class="row">
+                                    <% section && section.informations.forEach(function(info) { %>
+                                        <div class="col-md-4 ">
+                                            <div class="card card-widget widget-user-2">
+                                                <div class="widget-user-header  bg-<%= cardClasses[Math.floor(Math.random() * cardClasses.length)] %>"
+                                                    style="height: 135px;">
+                                                    <div class="d-flex justify-content-between">
+                                                        <div class="flex-1">
+                                                            <div class="widget-user-image">
+                                                                <img class="img-circle elevation-2"
+                                                                    src="<%= info.icon || '/img/AdminLTELogo.png' %>"
+                                                                    alt="Avatar">
+                                                            </div>
+                                                            <h3 class="widget-user-username">
+                                                                <%= info.title %>
+                                                            </h3>
+                                                            <h5 class="widget-user-desc">
+                                                                <%= info.subtitle %>
+                                                            </h5>
+                                                        </div>
+                                                        <div class="card-tools">
+                                                            <a href="#" class="btn btn-tool btn-link">#<%= info.order %>
+                                                            </a>
+                                                            <% if (info.hasOptions) { %>
+                                                                <a href="#" class="ajax-modal-btn"
+                                                                    data-link="/admin/pets/sections/<%= section.id %>/information/<%= info.id %>/options/create">
+                                                                    <i data-toggle="tooltip" data-placement="top"
+                                                                        title="Add an Option to the information"
+                                                                        class="fas fa-plus"></i>
+                                                                </a>
+                                                                <% } %>
+                                                                    <a href="#" class="ajax-modal-btn"
+                                                                        data-link="/admin/pets/sections/<%= section.id %>/information/<%= info.id %>/edit">
+                                                                        <i class="fas fa-edit" data-toggle="tooltip"
+                                                                            data-placement="top"
+                                                                            title="Edit the information"></i>
+                                                                    </a>
+                                                                    <form
+                                                                        action="/admin/pets/sections/<%= section.id %>/information/<%= info.id %>?_method=DELETE"
+                                                                        method="POST" class="data-form">
+                                                                        <button type="submit"
+                                                                            class="confirm ajax-silent btn icon-delete"
+                                                                            title="Destroy the information"
+                                                                            data-toggle="tooltip" data-placement="top">
+                                                                            <i class="fas fa-trash-alt"
+                                                                                style="color: red;"></i>
+                                                                        </button>
+                                                                    </form>
+                                                        </div>
+                                                    </div>
+                                                    <span class="float-right badge bg-primary">
+                                                        <%= info.petType.name %>
+                                                    </span>
+                                                </div>
+                                                <div class="card-body min-height-300">
+                                                    <% if (info.isMandatory || info.hasOptions) { %>
+                                                        <div class="card-footer">
+                                                            <ul
+                                                                class="m-0 p-2 d-flex flex-wrap justify-content-between">
+                                                                <% if (info.isMandatory) { %>
+                                                                    <li>
+                                                                        <%= info.isMandatory ? 'isMandatory' : '' %>
+                                                                    </li>
+                                                                    <% } if (info.hasOptions) { %>
+                                                                        <li>
+                                                                            <%= info.hasOptions ? 'hasOptions' : '' %>
+                                                                        </li>
+                                                                        <% } if (info.isSingleSelection) { %>
+                                                                            <li>
+                                                                                <%= info.isSingleSelection
+                                                                                    ? 'isSingleSelection' : '' %>
+                                                                            </li>
+                                                                            <% } %>
+                                                            </ul>
+                                                        </div>
+                                                        <br>
+                                                        <% } %>
+                                                            <% if (info.inputFieldType==='text' ) { %>
+                                                                <div class="form-group">
+                                                                    <label>Text Input</label>
+                                                                    <input type="text" class="form-control"
+                                                                        placeholder="Enter text..." disabled>
+                                                                </div>
+                                                                <% } else if (info.inputFieldType==='integer' ) { %>
+                                                                    <div class="form-group">
+                                                                        <label>Integer Input</label>
+                                                                        <input type="integer" class="form-control"
+                                                                            placeholder="Enter integer..." disabled>
+                                                                    </div>
+                                                                    <% } else if (info.inputFieldType==='decimal' ) { %>
+                                                                    <div class="form-group">
+                                                                        <label>Decimal Input</label>
+                                                                        <input type="decimal" class="form-control"
+                                                                            placeholder="Enter decimal..." disabled>
+                                                                    </div>
+                                                                    <% } else if (info.inputFieldType==='phone' ) { %>
+                                                                    <div class="form-group">
+                                                                        <label>Phone Input</label>
+                                                                        <input type="phone" class="form-control"
+                                                                            placeholder="Enter phone..." disabled>
+                                                                    </div>
+                                                                    <% } else if (info.inputFieldType==='date' ) { %>
+                                                                        <div class="form-group">
+                                                                            <label>Date Input</label>
+                                                                            <input type="date" class="form-control"
+                                                                                disabled>
+                                                                        </div>
+                                                                        <% } else if (info.inputFieldType==='email' ) {
+                                                                            %>
+                                                                            <div class="form-group">
+                                                                                <label>Email Input</label>
+                                                                                <input type="email" class="form-control"
+                                                                                    placeholder="Enter email..."
+                                                                                    disabled>
+                                                                            </div>
+                                                                            <% } else if
+                                                                                (info.inputFieldType==='textarea' ) { %>
+                                                                                <div class="form-group">
+                                                                                    <label>Textarea</label>
+                                                                                    <textarea class="form-control"
+                                                                                        rows="3" cols="3"
+                                                                                        placeholder="Enter textarea..."
+                                                                                        disabled></textarea>
+                                                                                </div>
+                                                                                <% } else if
+                                                                                    (info.inputFieldType==='password' )
+                                                                                    { %>
+                                                                                    <div class="form-group">
+                                                                                        <label>Password</label>
+                                                                                        <input type="password"
+                                                                                            class="form-control"
+                                                                                            placeholder="Enter password..."
+                                                                                            disabled>
+                                                                                    </div>
+                                                                                    <% } %>
+
+
+                                                                                        <% if (info.hasOptions &&
+                                                                                            info.options.length>
+                                                                                            0) { %>
+                                                                                            <div class="form-group">
+                                                                                                <% info.options.forEach((option,
+                                                                                                    index)=> { %>
+                                                                                                    <div
+                                                                                                        class="d-flex  justify-content-between">
+
+
+
+                                                                                                        <div
+                                                                                                            class=" custom-control flex-1  custom-<%=info.inputFieldType=='checkbox' ? 'checkbox' : 'radio'%>">
+                                                                                                            <input
+                                                                                                                type="<%=info.inputFieldType %>"
+                                                                                                                class="<%=info.inputFieldType=='checkbox' ? 'custom-control-input' : 'form-check-input'%>"
+                                                                                                                name="info-<%= info.id %>"
+                                                                                                                id="option-<%= option.id %>"
+                                                                                                                disabled>
+
+                                                                                                            <label
+                                                                                                                for="option-<%= option.id %>"
+                                                                                                                class="<%=info.inputFieldType=='checkbox' ? 'custom-control-label' : 'radio'%>">
+                                                                                                                <% if
+                                                                                                                    (option.icon)
+                                                                                                                    { %>
+                                                                                                                    <img alt="Avatar"
+                                                                                                                        class="custom-avatar"
+                                                                                                                        src="<%= option.icon %>"
+                                                                                                                        alt="Avatar">
+                                                                                                                    <% }
+                                                                                                                        %>
+                                                                                                                        <%= option.title
+                                                                                                                            %>
+                                                                                                            </label>
+
+                                                                                                            <% if
+                                                                                                                (option.isNeedDescription)
+                                                                                                                { %>
+                                                                                                                <div
+                                                                                                                    class="form-group ">
+                                                                                                                    <label
+                                                                                                                        for="desc-<%= option.id %>">
+                                                                                                                        <%= option.descriptionLabel
+                                                                                                                            %>
+                                                                                                                    </label>
+                                                                                                                    <textarea
+                                                                                                                        id="desc-<%= option.id %>"
+                                                                                                                        class="form-control"
+                                                                                                                        rows="2"
+                                                                                                                        placeholder="Enter description..."
+                                                                                                                        disabled></textarea>
+                                                                                                                </div>
+                                                                                                                <% } %>
+                                                                                                        </div>
+
+
+
+                                                                                                        <!-- Edit + Delete actions -->
+                                                                                                        <div>
+                                                                                                            <span
+                                                                                                                class="btn btn-tool btn-link">
+                                                                                                                #
+                                                                                                                <%= option.order
+                                                                                                                    %>
+                                                                                                            </span>
+                                                                                                            <a href="#"
+                                                                                                                class="ajax-modal-btn"
+                                                                                                                data-link="/admin/pets/sections/<%= section.id %>/information/<%= info.id %>/options/<%=option.id%>/edit">
+                                                                                                                <i class="fas fa-edit"
+                                                                                                                    data-toggle="tooltip"
+                                                                                                                    title="Edit the option"></i>
+                                                                                                            </a>
+                                                                                                            <form
+                                                                                                                action="/admin/pets/sections/<%= section.id %>/information/<%= info.id %>/options/<%=option.id%>/?_method=DELETE"
+                                                                                                                method="POST"
+                                                                                                                class="data-form ">
+                                                                                                                <button
+                                                                                                                    type="submit"
+                                                                                                                    class="confirm ajax-silent btn icon-delete"
+                                                                                                                    title="Delete this option">
+                                                                                                                    <i
+                                                                                                                        class="fas fa-trash-alt text-danger"></i>
+                                                                                                                </button>
+                                                                                                            </form>
+                                                                                                        </div>
+
+                                                                                                    </div>
+                                                                                                    <% }); %>
+
+                                                                                            </div>
+                                                                                            <% } %>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <% }); %>
+                                </div>
+                            </div>
+                            <!-- /.card-body -->
+                        </div>
+                        <!-- /.card -->
+                    </div>
+                    <!-- /.col -->
+                </div>
+                <!-- /.row -->
+            </div>
+            <!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->

@@ -1,0 +1,32 @@
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h4 class="modal-title">Add a new <%= response.singular %> of <%= response.service.title %>
+            </h4>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <% if (response.additionalRates && response.additionalRates.length===0) { %>
+            <div class="modal-body">
+                <div class="alert alert-info">
+                There is no more additional rates available. Please <a href="#" data-link="/admin/additional/rates/create"
+                    class="ajax-modal-btn alert-link">create an additional rate</a> first.
+            </div>
+            </div>
+            <% }else{ %>
+                <form id="<%= response.singular.replace(" ","") %>-form"
+                    action="/admin/services/<%=response.service.id%>/additional/rates" method="POST">
+                    <div class="modal-body">
+                        <%- include('_form.ejs') %>
+                    </div>
+                    <div class="modal-footer justify-content-between">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </div>
+                </form>
+                <% } %>
+    </div>
+    <!-- /.modal-content -->
+</div>
+<!-- /.modal-dialog -->

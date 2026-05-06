@@ -1,0 +1,87 @@
+
+<div class="form-group">
+    <label for="title">Title</label>
+    <input type="text" name="title" value="<%= criteria ? criteria.title : '' %>" class="form-control" id="title"
+        placeholder="Enter title">
+</div>
+<div class="form-group">
+    <label for="subtitle">Subtitle</label>
+    <input type="text" name="subtitle" value="<%= criteria ? criteria.subtitle : '' %>" class="form-control"
+        id="subtitle" placeholder="Enter subtitle">
+</div>
+
+<% const formId=response.singular.replace(" ", "") + '-form'; %>
+
+        <!-- Page specific script -->
+        <script>
+            formId = " <%=formId %>".replace(" ", "");
+            $(function () {
+                initFormValidation('s');
+
+                $("#" + formId).on('submit', function (event) {
+
+                    event.preventDefault(); // Prevent the default submit action
+
+                    // Initialize the form validation before submitting
+                    initFormValidation(formId);
+
+                    // Check if the form is valid
+                    if ($(this).valid()) {
+                        // console.log('Form is valid, submitting...');
+                        this.submit(); // You can also use AJAX to submit the form here
+                    }
+                });
+
+                // Run setupIconPicker right away
+                setupIconPicker();
+            });
+
+            function initFormValidation(formId) {
+                console.log('Form is valid, submitting...');
+                $("#" + formId).validate({
+                    rules: {
+                        title: {
+                            required: true
+                        }
+                    },
+                    messages: {
+                        title: {
+                            required: "The title field is required."
+                        }
+                    },
+                    errorElement: 'span',
+                    errorPlacement: function (error, element) {
+                        error.addClass('invalid-feedback');
+                        element.closest('.form-group').append(error);
+                    },
+                    highlight: function (element) {
+                        $(element).addClass('is-invalid');
+                    },
+                    unhighlight: function (element) {
+                        $(element).removeClass('is-invalid');
+                    }
+                });
+            }
+
+            function setupIconPicker() {
+                const icons = document.querySelectorAll('.icon-option');
+                const selectedIconInput = document.getElementById('icon');
+                const removeBtn = document.getElementById('remove-icon');
+
+                icons.forEach(icon => {
+                    icon.addEventListener('click', () => {
+                        icons.forEach(i => i.classList.remove('selected'));
+                        icon.classList.add('selected');
+                        const iconClass = icon.getAttribute('data-icon');
+                        selectedIconInput.value = iconClass;
+                    });
+                });
+
+                if (removeBtn) {
+                    removeBtn.addEventListener('click', () => {
+                        selectedIconInput.value = '';
+                        icons.forEach(i => i.classList.remove('selected'));
+                    });
+                }
+            }
+        </script>

@@ -1,0 +1,213 @@
+<% const cardClasses=['secondary',  'success' , 'info', 'warning' ]; %>
+
+
+  <div class="card-header">
+    <div class="card-tools">
+      <a href="#" data-link="/admin/profile/builder/psp/sections/create"
+        class="ajax-modal-btn btn btn-sm bg-gradient-secondary">
+        ADD <%= response.singular %>
+      </a>
+    </div>
+  </div>
+  <section class="content pb-3" style="height: 80%;">
+    <div class="container-fluid h-100">
+      <% response.sections.forEach(section=> { %>
+        <div class="card card-row card-<%= cardClasses[Math.floor(Math.random() * cardClasses.length)] %>">
+          <div class="card-header">
+            <div class="d-flex justify-content-between">
+              <div class="card-title flex-1">
+                <h4>
+                  <i class="<%= section.icon %>"></i>
+                  <%= section.title %>
+                    <br>
+                </h4>
+                <span class="f-size-008rem">
+                  <%= section.subtitle %>
+                </span>
+              </div>
+              <div class="card-tools">
+                <span class="btn btn-tool btn-link">
+                  #<%= section.order %>
+                </span>
+                <a href="#" class="ajax-modal-btn"
+                  data-link="/admin/profile/builder/psp/sections/<%= section.id %>/questions/create">
+                  <i data-toggle="tooltip" data-placement="top" title="Add question to <%= section.title %>"
+                    class="fas fa-plus"></i>
+                </a>
+                <a href="#" class="ajax-modal-btn"
+                  data-link="/admin/profile/builder/psp/sections/<%= section.id %>/edit">
+                  <i data-toggle="tooltip" data-placement="top" title="Edit <%= section.title %>"
+                    class="fas fa-edit"></i>
+                </a>
+                <form action="/admin/profile/builder/psp/sections/<%= section.id %>?_method=DELETE" method="POST"
+                  class="data-form">
+                  <button type="submit" class="confirm ajax-silent btn icon-delete" title="Destroy <%= section.title %>"
+                    data-toggle="tooltip" data-placement="top">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <% section.questions.forEach(question=> { %>
+              <div class="card card-info card-outline">
+                <div class="card-header">
+                  <div class="d-flex justify-content-between">
+                    <div class="card-title flex-1">
+                      <h5>
+                        <i class="<%= question.icon %>"></i>
+                        <%= question.questionText %>
+                          <br>
+                      </h5>
+                      <span>
+                        <%= question.title %>
+                      </span>
+                      <% if (question.isMandatory || question.hasOptions) { %>
+                        <ul>
+                          <% if (question.isMandatory) { %>
+                            <li>
+                              <%= question.isMandatory ? 'isMandatory' : '' %>
+                            </li>
+                            <% } if (question.hasOptions) { %>
+                              <li>
+                                <%= question.hasOptions ? 'hasOptions' : '' %>
+                              </li>
+                              <% } if (question.isSingleSelection) { %>
+                                <li>
+                                  <%= question.isSingleSelection ? 'isSingleSelection' : '' %>
+                                </li>
+                                <% } %>
+                        </ul>
+                        <% } %>
+
+                    </div>
+                    <div class="card-tools">
+                      <a href="#" class="btn btn-tool btn-link">#<%= question.order %></a>
+                      <% if (question.hasOptions) { %>
+                        <a href="#" class="ajax-modal-btn"
+                          data-link="/admin/profile/builder/psp/sections/<%= section.id %>/questions/<%= question.id %>/options/create">
+                          <i data-toggle="tooltip" data-placement="top" title="Add an Option to the Question"
+                            class="fas fa-plus"></i>
+                        </a>
+                        <% } %>
+                          <a href="#" class="ajax-modal-btn"
+                            data-link="/admin/profile/builder/psp/sections/<%= section.id %>/questions/<%= question.id %>/edit">
+                            <i class="fas fa-edit" data-toggle="tooltip" data-placement="top"
+                              title="Edit the Question"></i>
+                          </a>
+                          <form
+                            action="/admin/profile/builder/psp/sections/<%= section.id %>/questions/<%= question.id %>?_method=DELETE"
+                            method="POST" class="data-form">
+                            <button type="submit" class="confirm ajax-silent btn icon-delete"
+                              title="Destroy The question" data-toggle="tooltip" data-placement="top">
+                              <i class="fas fa-trash-alt" style="color: red;"></i>
+                            </button>
+                          </form>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="form-group">
+                    <% if (question.inputFieldType==='text' ) { %>
+                      <div class="form-group">
+                        <label>Text Input</label>
+                        <input type="text" class="form-control" placeholder="Enter text..." disabled>
+                      </div>
+                      <% } else if (question.inputFieldType==='number' ) { %>
+                        <div class="form-group">
+                          <label>Number Input</label>
+                          <input type="number" class="form-control" placeholder="Enter number..." disabled>
+                        </div>
+                        <% } else if (question.inputFieldType==='date' ) { %>
+                          <div class="form-group">
+                            <label>Date Input</label>
+                            <input type="date" class="form-control" disabled>
+                          </div>
+                          <% } else if (question.inputFieldType==='email' ) { %>
+                            <div class="form-group">
+                              <label>Email Input</label>
+                              <input type="email" class="form-control" placeholder="Enter email..." disabled>
+                            </div>
+                            <% } else if (question.inputFieldType==='textarea' ) { %>
+                              <div class="form-group">
+                                <label>Textarea</label>
+                                <textarea class="form-control" rows="3" cols="3" placeholder="Enter textarea..."
+                                  disabled></textarea>
+                              </div>
+                              <% } else if (question.inputFieldType==='password' ) { %>
+                                <div class="form-group">
+                                  <label>Password</label>
+                                  <input type="password" class="form-control" placeholder="Enter password..." disabled>
+                                </div>
+                                <% } %>
+                  </div>
+
+                  <% if (question.hasOptions) { %>
+                    <div class="form-group">
+                      <% question.options.forEach((option, index)=> { %>
+                        <div class="d-flex  justify-content-between ">
+                          <% if (question.inputFieldType=='radio' ) { %>
+                            <div
+                              class=" custom-control flex-1  custom-<%=question.inputFieldType=='checkbox' ? 'checkbox' : 'radio'%> p-0">
+                              <input type="radio" name="question-<%= question.id %>" id="option-<%= option.id %>"
+                                disabled>
+                              <% } %>
+                                <% if (question.inputFieldType=='checkbox' ) { %>
+                                  <div
+                                    class=" custom-control flex-1 custom-<%=question.inputFieldType=='checkbox' ? 'checkbox' : 'radio'%>">
+                                    <input class="custom-control-input" type="checkbox" id="option-<%= option.id %>"
+                                      disabled>
+                                    <% } %>
+                                      <label for="option-<%= option.id %>"
+                                        class="<%=question.inputFieldType=='checkbox' ? 'custom-control-label' : 'radio'%>">
+                                        <%= option.optionText %>
+                                      </label>
+
+                                      <% if (option.isNeedDescription) { %>
+                                        <div class="form-group mt-2">
+                                          <label for="desc-<%= option.id %>">
+                                            <%= option.descriptionTitle %>
+                                          </label>
+                                          <textarea id="desc-<%= option.id %>" class="form-control" rows="2"
+                                            placeholder="Enter description..." disabled></textarea>
+                                        </div>
+                                        <% } %>
+                                  </div>
+
+                                  <!-- Edit + Delete actions -->
+                                  <div>
+                                    <span class="btn btn-tool btn-link">
+                                      #<%= option.order %>
+                                    </span>
+                                    <a href="#" class="ajax-modal-btn"
+                                      data-link="/admin/profile/builder/psp/sections/<%= section.id %>/questions/<%= question.id %>/options/<%=option.id%>/edit">
+                                      <i class="fas fa-edit" data-toggle="tooltip" title="Edit the Question"></i>
+                                    </a>
+                                    <form
+                                      action="/admin/profile/builder/psp/sections/<%= section.id %>/questions/<%= question.id %>/options/<%=option.id%>/?_method=DELETE"
+                                      method="POST" class="data-form">
+                                      <button type="submit" class="confirm ajax-silent btn icon-delete"
+                                        title="Delete this question">
+                                        <i class="fas fa-trash-alt text-danger"></i>
+                                      </button>
+                                    </form>
+                                  </div>
+                            </div>
+                            <% }); %>
+                        </div>
+                        <% } %>
+
+                    </div>
+                </div>
+                <% }); %>
+
+              </div>
+          </div>
+          <% }); %>
+
+
+        </div>
+
+
+  </section>

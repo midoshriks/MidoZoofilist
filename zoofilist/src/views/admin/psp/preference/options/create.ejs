@@ -1,0 +1,25 @@
+<% const preference=echoIsDefined(response.preference) %>
+  <% const option=echoIsDefined(response.option) %>
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h4 class="modal-title">Default Modal</h4>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <form id="<%= response.singular.replace(" ","") %>-form"
+            action="/admin/psp/profiles/sections/<%= response.preference.section.id%>/preferences/<%= response.preference.id%>/options"
+            method="POST">
+            <div class="modal-body">
+                <%- include('../../../components/preference-section/option-form.ejs', { preference, option }) %>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+        </form>
+    </div>
+    <!-- /.modal-content -->
+</div>
+<!-- /.modal-dialog -->

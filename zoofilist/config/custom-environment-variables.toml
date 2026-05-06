@@ -1,0 +1,20 @@
+[environment]
+name = "NODE_ENV"
+baseUrl = "baseUrl"
+
+[server]
+host = "HOST"
+port = "PORT"
+
+[database]
+username="DB_USERNAME"
+password="DB_PASSWORD"
+name="DB_DATABASE"
+host="DB_HOST"
+url="DB_URL"
+
+[smtp]
+host="SMTP_HOST"
+port="SMTP_PORT"
+email="SMTP_MAIL"
+password="SMTP_PASSWORD"

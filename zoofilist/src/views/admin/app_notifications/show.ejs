@@ -1,0 +1,97 @@
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+<div class="modal-header">
+    <h5 class="modal-title">Notification Details</h5>
+    <button type="button" class="close" data-dismiss="modal">
+        <span>&times;</span>
+    </button>
+</div>
+
+<div class="modal-body">
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="font-weight-bold d-block">Title</label>
+            <div class="border rounded p-2 bg-light"><%= response.notification.title || '-' %></div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label class="font-weight-bold d-block">Type</label>
+            <div class="border rounded p-2 bg-light"><%= response.notification.type || '-' %></div>
+        </div>
+
+        <div class="col-md-12 mb-3">
+            <label class="font-weight-bold d-block">Body</label>
+            <div class="border rounded p-2 bg-light"><%= response.notification.body || '-' %></div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label class="font-weight-bold d-block">Language</label>
+            <div class="border rounded p-2 bg-light"><%= response.notification.language || '-' %></div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label class="font-weight-bold d-block">Icon</label>
+            <div class="border rounded p-2 bg-light"><%= response.notification.icon || '-' %></div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label class="font-weight-bold d-block">Public</label>
+            <div class="border rounded p-2 bg-light">
+                <% if (response.notification.isPublic) { %>
+                    <span class="badge badge-success">Yes</span>
+                <% } else { %>
+                    <span class="badge badge-secondary">No</span>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label class="font-weight-bold d-block">Target</label>
+            <div class="border rounded p-2 bg-light">
+                <%= response.notification.notificationAbleType || '-' %>
+                <% if (response.notification.notificationAbleId) { %>
+                    #<%= response.notification.notificationAbleId %>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label class="font-weight-bold d-block">External Link</label>
+            <div class="border rounded p-2 bg-light">
+                <% if (response.notification.externalLink) { %>
+                    <a href="<%= response.notification.externalLink %>" target="_blank">Open Link</a>
+                <% } else { %>
+                    -
+                <% } %>
+            </div>
+        </div>
+
+        <div class="col-md-12 mb-3">
+            <label class="font-weight-bold d-block">Payload</label>
+            <pre class="border rounded p-3 bg-light mb-0"><%= JSON.stringify(response.notification.payload || {}, null, 2) %></pre>
+        </div>
+
+        <div class="col-md-4 mt-3">
+            <label class="font-weight-bold d-block">Sent At</label>
+            <div class="border rounded p-2 bg-light"><%= response.notification.sentAt || '-' %></div>
+        </div>
+
+        <div class="col-md-4 mt-3">
+            <label class="font-weight-bold d-block">Read At</label>
+            <div class="border rounded p-2 bg-light"><%= response.notification.readAt || '-' %></div>
+        </div>
+
+        <div class="col-md-4 mt-3">
+            <label class="font-weight-bold d-block">Created At</label>
+            <div class="border rounded p-2 bg-light"><%= response.notification.createdAt || '-' %></div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+</div>
+
+    </div> <!-- /.modal-content -->
+</div> <!-- /.modal-dialog -->

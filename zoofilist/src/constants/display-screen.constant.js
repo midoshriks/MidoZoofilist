@@ -1,0 +1,28 @@
+const PO_DISPLAY_SCREENS = [
+    'HOME',
+    'SEARCH',
+    'CATEGORY',
+    'PRODUCT_DETAILS',
+    'CART',
+    'CHECKOUT',
+    'PROFILE'
+]
+
+const PSP_DISPLAY_SCREENS = [
+    'DASHBOARD',
+    'CLIENTS',
+    'POLICIES',
+    'CLAIMS',
+    'PROFILE'
+]
+
+const BOTH_DISPLAY_SCREENS = [
+    'NOTIFICATIONS',
+    'MESSAGES'
+]
+
+module.exports = {
+    PO_DISPLAY_SCREENS,
+    PSP_DISPLAY_SCREENS,
+    BOTH_DISPLAY_SCREENS
+}

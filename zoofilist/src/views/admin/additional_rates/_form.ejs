@@ -1,0 +1,121 @@
+<% const additionalrate = echoIsDefined(response.additionalrate) %>
+
+<!-- Title -->
+<div class="form-group">
+    <label for="title">Title</label>
+    <input
+        type="text"
+        name="title"
+        id="title"
+        class="form-control form-control-border border-width-2"
+        value="<%= additionalrate ? additionalrate.title : '' %>"
+        placeholder="Enter title"
+    />
+</div>
+
+<!-- Subtitle -->
+<div class="form-group">
+    <label for="subtitle">Subtitle</label>
+    <input
+        type="text"
+        name="subtitle"
+        id="subtitle"
+        class="form-control form-control-border border-width-2"
+        value="<%= additionalrate ? additionalrate.subtitle : '' %>"
+        placeholder="Enter subtitle"
+    />
+</div>
+
+<!-- Country Code -->
+ 
+<div class="form-group" style="display: none;">
+    <label for="countryCode">Country Code</label>
+    <input
+        type="text"
+        name="countryCode"
+        id="countryCode"
+        class="form-control form-control-border border-width-2"
+        value="<%= additionalrate ? additionalrate.countryCode : 'USA' %>"
+        placeholder="Example: EG, SA, AE"
+    />
+</div>
+
+<!-- Is Holiday -->
+<div class="form-group">
+    <label for="isHoliday">Is Holiday?</label>
+    <select name="isHoliday" id="isHoliday" class="custom-select">
+        <option value="0" <%= additionalrate && additionalrate.isHoliday == 0 ? 'selected' : '' %>>
+            No
+        </option>
+        <option value="1" <%= additionalrate && additionalrate.isHoliday == 1 ? 'selected' : '' %>>
+            Yes
+        </option>
+    </select>
+</div>
+
+<!-- Icon Upload -->
+<div class="form-group" style="display: none;">
+    <label for="customFile">Icon</label>
+    
+    <!-- Preview Box -->
+    <div id="previewBox" class="border rounded p-3 bg-light text-center"
+        style="min-height: 220px; display:flex; align-items:center; justify-content:center;">
+        <% if (additionalrate) { %>
+            <img src="<%= additionalrate.icon %>" alt="Preview" id="imagePreview" class="img-fluid rounded"
+                style="max-height: 200px;">
+            <% } else { %>
+                <span class="text-muted">No preview available</span>
+        <% } %>
+    </div>
+    
+
+    <div class="custom-file">
+        <input type="file" name="file" id="fileInput" class="custom-file-input">
+        <label class="custom-file-label" for="fileInput">Choose file</label>
+    </div>
+
+</div>
+
+<div class="form-group-lg mt-4"></div>
+
+<% const formId = response.singular.replace(" ", "") + '-form'; %>
+
+<script nonce="<%= nonce %>">
+    formId = "<%= formId %>".replace(" ", "");
+
+    $(function () {
+        $('.select2').select2();
+
+        $("#" + formId).on('submit', function (event) {
+            event.preventDefault();
+            initFormValidation(formId);
+            if ($(this).valid() && $(this).hasClass('ajax-form') == false) {
+                this.submit();
+            }
+        });
+    });
+
+    function initFormValidation(formId) {
+        $("#" + formId).validate({
+            rules: {
+                title: { required: true },
+                countryCode: { required: true }
+            },
+            messages: {
+                title: { required: "Title is required." },
+                countryCode: { required: "Country code is required." }
+            },
+            errorElement: 'p',
+            errorPlacement: function (error, element) {
+                error.addClass('invalid-feedback');
+                element.closest('.form-group').append(error);
+            },
+            highlight: function (element) {
+                $(element).addClass('is-invalid');
+            },
+            unhighlight: function (element) {
+                $(element).removeClass('is-invalid');
+            }
+        });
+    }
+</script>

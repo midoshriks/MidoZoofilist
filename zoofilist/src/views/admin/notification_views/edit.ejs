@@ -1,0 +1,387 @@
+<div class="modal-dialog modal-xl" style="max-width: 80%;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h4 class="modal-title">
+                <i class="fas fa-edit"></i> <%= response.template.subject || response.template.eventKey %>
+                <br>
+                <small class="text-muted">
+                    <span class="badge badge-primary"><%= response.template.channel %></span>
+                    <span class="badge badge-info"><%= response.template.languageCode %></span>
+                </small>
+            </h4>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        
+        <div class="modal-body">
+            <!-- Nav Tabs -->
+            <ul class="nav nav-tabs" id="templateTabs" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="template-info-tab" data-toggle="tab" href="#template-info" role="tab">
+                        <i class="fas fa-info-circle"></i> Template Info
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="versions-tab" data-toggle="tab" href="#versions" role="tab">
+                        <i class="fas fa-code-branch"></i> Versions
+                        <% if (response.versions && response.versions.length > 0) { %>
+                            <span class="badge badge-primary"><%= response.versions.length %></span>
+                        <% } %>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content mt-3" id="templateTabsContent">
+                
+                <!-- Template Info Tab -->
+                <div class="tab-pane fade show active" id="template-info" role="tabpanel">
+                    <form id="<%= response.singular.replace(' ','') %>-form"
+                        action="/admin/notification/templates/<%= response.template.id %>?_method=PUT" 
+                        method="POST">
+                        
+                        <%- include('_form.ejs') %>
+                        
+                        <div class="text-right mt-3">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Update Template
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Versions Tab -->
+                <div class="tab-pane fade" id="versions" role="tabpanel">
+                    
+                    <!-- Current Live Version -->
+                    <% 
+                        const liveVersion = response.versions ? response.versions.find(v => v.status === 'live') : null;
+                    %>
+                    
+                    <% if (liveVersion) { %>
+                        <div class="card card-success">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fas fa-check-circle"></i> Current Live Version
+                                </h3>
+                                <span class="badge badge-light float-right">
+                                    Version <%= liveVersion.versionNumber %>
+                                </span>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p><strong>Title:</strong> <%= liveVersion.subject %></p>
+                                        <p><strong>Body:</strong></p>
+                                        <div class="p-3 bg-light rounded">
+                                            <%= liveVersion.body %>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p><strong>Variables:</strong></p>
+                                        <% if (liveVersion.variables) { %>
+                                            <pre class="bg-dark text-light p-3 rounded"><%= JSON.stringify(liveVersion.variables, null, 2) %></pre>
+                                        <% } else { %>
+                                            <p class="text-muted">No variables</p>
+                                        <% } %>
+                                        
+                                        <p class="mt-3"><strong>Status:</strong> 
+                                            <span class="badge badge-success">Live</span>
+                                        </p>
+                                        <p><strong>Approved At:</strong> 
+                                            <%= liveVersion.approvedAt ? new Date(liveVersion.approvedAt).toLocaleString() : '-' %>
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <!-- 🆕 Inline Test Send -->
+                                <hr>
+                                <form action="/admin/notification/templates/versions/<%= liveVersion.id %>/test" method="POST" onsubmit="return validateTestSend(this)">
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <input type="text" 
+                                                   name="recipient" 
+                                                   class="form-control" 
+                                                   placeholder="<%= response.template.channel === 'email' ? 'Enter email address (e.g., test@example.com)' : 'Enter phone number (e.g., +201234567890)' %>"
+                                                   required>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <button type="submit" class="btn btn-info btn-block">
+                                                <i class="fas fa-paper-plane"></i> Send Test
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Hidden field for test data -->
+                                    <% if (liveVersion.variables) { %>
+                                        <input type="hidden" name="testData" value='<%= JSON.stringify(liveVersion.variables).replace(/\"string\"/g, "\"testUser\"").replace(/\"number\"/g, "123").replace(/\"date\"/g, "\"2026-04-15\"").replace(/\"time\"/g, "\"10:00 AM\"") %>'>
+                                    <% } else { %>
+                                        <input type="hidden" name="testData" value="{}">
+                                    <% } %>
+                                </form>
+                            </div>
+                        </div>
+                    <% } %>
+
+                    <!-- Pending Version -->
+                    <% 
+                        const pendingVersion = response.versions ? response.versions.find(v => v.status === 'pending') : null;
+                    %>
+                    
+                    <% if (pendingVersion) { %>
+                        <div class="card card-warning">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fas fa-clock"></i> Pending Version
+                                </h3>
+                                <span class="badge badge-light float-right">
+                                    Version <%= pendingVersion.versionNumber %>
+                                </span>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p><strong>Title:</strong> <%= pendingVersion.subject %></p>
+                                        <p><strong>Body:</strong></p>
+                                        <div class="p-3 bg-light rounded">
+                                            <%= pendingVersion.body %>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p><strong>Variables:</strong></p>
+                                        <% if (pendingVersion.variables) { %>
+                                            <pre class="bg-dark text-light p-3 rounded"><%= JSON.stringify(pendingVersion.variables, null, 2) %></pre>
+                                        <% } else { %>
+                                            <p class="text-muted">No variables</p>
+                                        <% } %>
+                                        
+                                        <p class="mt-3"><strong>Status:</strong> 
+                                            <span class="badge badge-warning">Pending Approval</span>
+                                        </p>
+                                        <p><strong>Change Notes:</strong> 
+                                            <%= pendingVersion.notes || '-' %>
+                                        </p>
+                                        <p><strong>Created At:</strong> 
+                                            <%= new Date(pendingVersion.createdAt).toLocaleString() %>
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <hr>
+                                
+                                <!-- Approve/Reject Buttons -->
+                                <div class="text-right mb-3">
+                                    <form action="/admin/notification/templates/versions/<%= pendingVersion.id %>/approve" 
+                                        method="POST" class="d-inline">
+                                        <button type="submit" class="btn btn-success">
+                                            <i class="fas fa-check"></i> Approve
+                                        </button>
+                                    </form>
+                                    
+                                    <button type="button" class="btn btn-danger" 
+                                        data-toggle="modal" 
+                                        data-target="#rejectModal<%= pendingVersion.id %>">
+                                        <i class="fas fa-times"></i> Reject
+                                    </button>
+                                </div>
+                                
+                                <!-- 🆕 Inline Test Send -->
+                                <form action="/admin/notification/templates/versions/<%= pendingVersion.id %>/test" method="POST" onsubmit="return validateTestSend(this)">
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <input type="text" 
+                                                   name="recipient" 
+                                                   class="form-control" 
+                                                   placeholder="<%= response.template.channel === 'email' ? 'Enter email address (e.g., test@example.com)' : 'Enter phone number (e.g., +201234567890)' %>"
+                                                   required>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <button type="submit" class="btn btn-info btn-block">
+                                                <i class="fas fa-paper-plane"></i> Send Test
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <% if (pendingVersion.variables) { %>
+                                        <input type="hidden" name="testData" value='<%= JSON.stringify(pendingVersion.variables).replace(/\"string\"/g, "\"Test User\"").replace(/\"number\"/g, "123").replace(/\"date\"/g, "\"2026-04-15\"").replace(/\"time\"/g, "\"10:00 AM\"") %>'>
+                                    <% } else { %>
+                                        <input type="hidden" name="testData" value="{}">
+                                    <% } %>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Reject Modal -->
+                        <div class="modal fade" id="rejectModal<%= pendingVersion.id %>" tabindex="-1">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Reject Version <%= pendingVersion.versionNumber %></h5>
+                                        <button type="button" class="close" data-dismiss="modal">
+                                            <span>&times;</span>
+                                        </button>
+                                    </div>
+                                    <form action="/admin/notification/templates/versions/<%= pendingVersion.id %>/reject" 
+                                        method="POST">
+                                        <div class="modal-body">
+                                            <div class="form-group">
+                                                <label>Rejection Notes:</label>
+                                                <textarea name="notes" class="form-control" rows="3" 
+                                                    placeholder="Reason for rejection..."></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                                            <button type="submit" class="btn btn-danger">Confirm Reject</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    <% } %>
+
+                    <!-- Create New Version Button -->
+                    <div class="card card-primary">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-plus"></i> Create New Version
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <button type="button" class="btn btn-primary" 
+                                data-toggle="collapse" 
+                                data-target="#newVersionForm">
+                                <i class="fas fa-plus-circle"></i> Add New Version
+                            </button>
+                            
+                            <div class="collapse mt-3" id="newVersionForm">
+                                <form action="/admin/notification/templates/<%= response.template.id %>/versions" 
+                                    method="POST">
+                                    
+                                    <div class="form-group">
+                                        <label>Subject</label>
+                                        <input type="text" name="subject" class="form-control"      
+                                            placeholder="e.g., Welcome {{firstName}}!" />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Body <span class="text-danger">*</span></label>
+                                        <textarea name="body" class="form-control" rows="5" required
+                                            placeholder="Enter notification body with variables like {{userName}}, {{bookingId}}..."></textarea>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>Variables (JSON)</label>
+                                        <textarea name="variables" class="form-control" rows="3" 
+                                            placeholder='{"userName": "string", "bookingId": "number"}'></textarea>
+                                        <small class="text-muted">Format: {"variableName": "type"}</small>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>Change Notes</label>
+                                        <input type="text" name="notes" class="form-control" 
+                                            placeholder="What changed in this version?">
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> Create Version
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Version History -->
+                    <% if (response.versions && response.versions.length > 0) { %>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fas fa-history"></i> Version History
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="timeline">
+                                    <% response.versions.sort((a, b) => b.versionNumber - a.versionNumber).forEach(version => { %>
+                                        <div>
+                                            <i class="fas 
+                                                <% if (version.status === 'live') { %>fa-check bg-success
+                                                <% } else if (version.status === 'pending') { %>fa-clock bg-warning
+                                                <% } else if (version.status === 'rejected') { %>fa-times bg-danger
+                                                <% } else { %>fa-archive bg-secondary<% } %>
+                                            "></i>
+                                            <div class="timeline-item">
+                                                <span class="time">
+                                                    <i class="fas fa-clock"></i> 
+                                                    <%= new Date(version.createdAt).toLocaleDateString() %>
+                                                </span>
+                                                <h3 class="timeline-header">
+                                                    
+                                                    Version <%= version.versionNumber %> | <%= version.subject %>
+                                                    <span class="badge 
+                                                        <% if (version.status === 'live') { %>badge-success
+                                                        <% } else if (version.status === 'pending') { %>badge-warning
+                                                        <% } else if (version.status === 'rejected') { %>badge-danger
+                                                        <% } else { %>badge-secondary<% } %>
+                                                    "><%= version.status %></span>
+                                                </h3>
+                                                <div class="timeline-body">
+                                                    <%= version.body.substring(0, 100) %>...
+                                                    <% if (version.notes) { %>
+                                                        <br><small class="text-muted">Notes: <%= version.notes %></small>
+                                                    <% } %>
+                                                </div>
+
+                                                <!-- 🆕 Inline Test Send in Timeline -->
+                                                <div class="timeline-footer">
+                                                    <form action="/admin/notification/templates/versions/<%= version.id %>/test" method="POST" class="form-inline" onsubmit="return validateTestSend(this)">
+                                                        <input type="text" 
+                                                               name="recipient" 
+                                                               class="form-control form-control-sm mr-2" 
+                                                               style="width: 250px;"
+                                                               placeholder="<%= response.template.channel === 'email' ? 'Email address' : 'Phone number' %>"
+                                                               required>
+                                                        
+                                                        <% if (version.variables) { %>
+                                                            <input type="hidden" name="testData" value='<%= JSON.stringify(version.variables).replace(/\"string\"/g, "\"Test User\"").replace(/\"number\"/g, "123").replace(/\"date\"/g, "\"2026-04-15\"").replace(/\"time\"/g, "\"10:00 AM\"") %>'>
+                                                        <% } else { %>
+                                                            <input type="hidden" name="testData" value="{}">
+                                                        <% } %>
+                                                        
+                                                        <button type="submit" class="btn btn-info btn-sm">
+                                                            <i class="fas fa-paper-plane"></i> Test Send
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    <% }); %>
+                                    
+                                    <div><i class="fas fa-clock bg-gray"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-footer justify-content-between">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- 🆕 Validation Script -->
+<script nonce="<%= nonce %>">
+function validateTestSend(form) {
+    const recipient = form.querySelector('input[name="recipient"]').value.trim();
+    
+    if (!recipient) {
+        toastr.error('Please enter a recipient!');
+        return false;
+    }
+    
+    return true;
+}
+</script>

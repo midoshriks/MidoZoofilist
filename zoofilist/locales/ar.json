@@ -1,0 +1,5 @@
+{
+    "user_fetch_success" : "تم استخراج بيانات المستخدم بنجاح",
+    "register_name_required" : "الاسم إجباري",
+    "login_username_required" : "اسم المستخدم إجباري"
+}

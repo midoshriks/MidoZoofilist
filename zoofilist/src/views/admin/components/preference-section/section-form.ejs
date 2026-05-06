@@ -1,0 +1,135 @@
+<div class="form-group">
+    <label for="title">Title</label>
+    <input type="text" name="title" value="<%= section ? section.title : '' %>" class="form-control" id="title"
+        placeholder="Enter title">
+</div>
+<div class="form-group">
+    <label for="subtitle">Subtitle</label>
+    <input type="text" name="subtitle" value="<%= section ? section.subtitle : '' %>" class="form-control" id="subtitle"
+        placeholder="Enter subtitle">
+</div>
+<div class="form-group">
+    <label for="order">Order</label>
+    <input type="number" name="order" value="<%= section ? section.order : '' %>" class="form-control" id="order"
+        placeholder="Enter order">
+</div>
+
+<div class="form-group">
+    <label for="exampleSelectBorder">Status</label>
+    <select name="status" class="custom-select" id="exampleSelectBorder">
+        <option value="active" <%=section && section.isActive ? 'selected' : '' %>>Active</option>
+        <option value="inactive" <%=section && !section.isActive ? 'selected' : '' %>>Inactive</option>
+    </select>
+</div>
+
+<!-- File Upload + Preview -->
+<div class="form-group">
+    <label class="font-weight-bold" for="customFile">Icon</label>
+
+    <!-- Preview Box -->
+
+    <div id="previewBox" class="border rounded p-3 bg-light text-center"
+        style="min-height: 220px; display:flex; align-items:center; justify-content:center;">
+        <% if (section && section.icon) { %>
+            <img src="<%= section.icon %>" alt="Preview" id="imagePreview" class="img-fluid rounded"
+                style="max-height: 200px;">
+            <% } else if (section && section.icon && section.iconType==='lottie' ) { %>
+                <lottie-player src="<%= section.icon %>" background="transparent" speed="1" loop autoplay
+                    style="width:200px; height:200px;"></lottie-player>
+                <% } else { %>
+                    <span class="text-muted">No preview available</span>
+                    <% } %>
+    </div>
+
+    <div id="loadingIndicator"
+        style="display:none; position:absolute; top:50%; left:50%; transform:translate(-50%, -50%);">
+        <div class="spinner-border text-primary" role="status">
+            <span class="sr-only">Loading....</span>
+        </div>
+    </div>
+
+
+
+    <div class="custom-file mb-3">
+        <input type="file" name="file" id="fileInput" class="custom-file-input">
+        <label class="custom-file-label" for="fileInput">Choose file</label>
+    </div>
+
+    <input type="hidden" id="icon" name="icon" value="<%= section ? section.icon : '' %>">
+</div>
+
+<% const formId=response.singular.replace(" ", "") + '-form'; %>
+
+        <!-- Page specific script -->
+        <script>
+            formId = " <%=formId %>".replace(" ", "");
+            $(function () {
+                initFormValidation('s');
+
+                $("#" + formId).on('submit', function (event) {
+
+                    event.preventDefault(); // Prevent the default submit action
+
+                    // Initialize the form validation before submitting
+                    initFormValidation(formId);
+
+                    // Check if the form is valid
+                    if ($(this).valid()) {
+                        // console.log('Form is valid, submitting...');
+                        this.submit(); // You can also use AJAX to submit the form here
+                    }
+                });
+
+                // Run setupIconPicker right away
+                setupIconPicker();
+            });
+
+            function initFormValidation(formId) {
+                console.log('Form is valid, submitting...');
+                $("#" + formId).validate({
+                    rules: {
+                        title: {
+                            required: true
+                        }
+                    },
+                    messages: {
+                        title: {
+                            required: "The title field is required."
+                        }
+                    },
+                    errorElement: 'span',
+                    errorPlacement: function (error, element) {
+                        error.addClass('invalid-feedback');
+                        element.closest('.form-group').append(error);
+                    },
+                    highlight: function (element) {
+                        $(element).addClass('is-invalid');
+                    },
+                    unhighlight: function (element) {
+                        $(element).removeClass('is-invalid');
+                    }
+                });
+            }
+
+            function setupIconPicker() {
+                const icons = document.querySelectorAll('.icon-option');
+                const selectedIconInput = document.getElementById('icon');
+                const removeBtn = document.getElementById('remove-icon');
+
+                icons.forEach(icon => {
+                    icon.addEventListener('click', () => {
+                        icons.forEach(i => i.classList.remove('selected'));
+                        icon.classList.add('selected');
+                        const iconClass = icon.getAttribute('data-icon');
+                        selectedIconInput.value = iconClass;
+                    });
+                });
+
+                if (removeBtn) {
+                    removeBtn.addEventListener('click', () => {
+                        selectedIconInput.value = '';
+                        icons.forEach(i => i.classList.remove('selected'));
+                    });
+                }
+            }
+        </script>

@@ -1,0 +1,121 @@
+<% const breed = echoIsDefined(response.breed) %>
+
+<div class="form-group">
+    <label for="name">Name</label>
+    <input
+        type="text"
+        name="name"
+        id="name"
+        class="form-control form-control-border border-width-2"
+        value="<%= breed ? breed.name : '' %>"
+        placeholder="Enter the breed name"
+    />
+</div>
+
+<div class="form-group">
+    <label for="name">Description</label>
+    <input
+        type="text"
+        name="description"
+        id="description"
+        class="form-control form-control-border border-width-2"
+        value="<%= breed ? breed.name : '' %>"
+        placeholder="Enter the breed description"
+    />
+</div>
+
+
+<!-- Pet Type -->
+<div class="form-group">
+    <label>Pet type</label>
+    <select class="form-control" name="petTypeId" id="petTypeId" style="width: 100%;">
+        <option value="">Select Pet Type</option>
+        <% response.types.forEach(function(type) { %>
+            <option value="<%= type.id %>"
+                <%= breed && breed.petTypeId === type.id ? 'selected' : '' %>>
+                <%= type.name %>
+            </option>
+        <% }) %>
+    </select>
+</div>
+
+
+<div class="form-group">
+    <label for="isOther">is Other</label>
+    <select name="isOther" class="custom-select" id="isOther">
+        <option value="1" <%=breed && breed.isOther=='1' ? 'selected' : '' %>>True</option>
+        <option value="0" <%=breed && breed.isOther=='0' ? 'selected' : '' %>>False</option>
+    </select>
+</div>
+
+
+
+<div class="form-group">
+    <label for="customFile">Image</label>
+    
+    <!-- Preview Box -->
+    <div id="previewBox" class="border rounded p-3 bg-light text-center"
+        style="min-height: 220px; display:flex; align-items:center; justify-content:center;">
+        <% if (breed) { %>
+            <img src="<%= breed.image %>" alt="Preview" id="imagePreview" class="img-fluid rounded"
+                style="max-height: 200px;">
+            <% } else { %>
+                <span class="text-muted">No preview available</span>
+        <% } %>
+    </div>
+    
+
+    <div class="custom-file">
+        <input type="file" name="file" id="fileInput" class="custom-file-input">
+        <label class="custom-file-label" for="fileInput">Choose file</label>
+    </div>
+
+</div>
+
+
+
+<!-- Submit Button -->
+<div class="form-group-lg mt-4"></div>
+
+<% const formId = response.singular.replace(" ", "") + '-form'; %>
+
+<script nonce="<%= nonce %>">
+    formId = "<%= formId %>".replace(" ", "");
+
+    $(function () {
+        $('.select2').select2();
+
+        $("#" + formId).on('submit', function (event) {
+            event.preventDefault();
+            initFormValidation(formId);
+            if ($(this).valid() && $(this).hasClass('ajax-form') == false) {
+                this.submit();
+            }
+        });
+    });
+
+    function initFormValidation(formId) {
+        $("#" + formId).validate({
+            rules: {
+                name: { required: true },
+                "petTypes[]": { required: true },
+            },
+            messages: {
+                name: { required: "breed Name text is required." },
+                "petTypes[]": { required: "Please select at least one pet type." },
+            },
+            errorElement: 'p',
+            errorPlacement: function (error, element) {
+                error.addClass('invalid-feedback');
+                element.closest('.form-group').append(error);
+            },
+            highlight: function (element) {
+                $(element).addClass('is-invalid');
+            },
+            unhighlight: function (element) {
+                $(element).removeClass('is-invalid');
+            }
+        });
+    }
+
+</script>

@@ -1,0 +1,110 @@
+
+        <!-- Preference ID -->
+        <input type="hidden" name="preferenceId" class="form-control" id="preferenceId" placeholder="Enter Preference ID"
+            value="<%= preference ? preference.id : (option && typeof option.preference !== 'undefined' ? option.preference.id : '') %>">
+
+        <!-- Option Text -->
+        <div class="form-group">
+            <label for="title">Option</label>
+            <input type="text" name="title" class="form-control" id="title" placeholder="Enter Option"
+                value="<%= option ? option.title : '' %>">
+        </div>
+
+        <!-- isNeedDescription Checkbox -->
+        <div class="form-group form-check">
+            <div class="icheck-primary d-inline">
+                <input type="checkbox" class="form-check-input" name="isNeedDescription" id="isNeedDescription"
+                    <%=option && option.isNeedDescription ? 'checked' : '' %>>
+                <label class="form-check-label" for="isNeedDescription">Needs Description?</label>
+            </div>
+        </div>
+
+        <!-- Description Title (Conditional) -->
+        <div class="form-group d-none" id="descriptionTitleWrapper">
+            <label for="descriptionTitle">Description Title</label>
+            <input type="text" name="descriptionTitle" class="form-control" id="descriptionTitle"
+                placeholder="Enter Description Title" value="<%= option ? option.descriptionTitle : '' %>">
+        </div>
+
+
+        <!-- order -->
+        <div class="form-group">
+            <label for="order">Order</label>
+            <input type="number" name="order" class="form-control" id="order" placeholder="Enter order"
+                value="<%= option ? option.order : '' %>">
+        </div>
+
+        <!-- Page specific script -->
+        <% const formId=response.singular.replace(" ", "") + '-form'; %>
+
+        <!-- Page specific script -->
+        <script>
+            formId = " <%=formId %>".replace(" ", "");
+            $(function () {
+                const isNeedDescriptionCheckbox = document.getElementById("isNeedDescription");
+                const descriptionTitleWrapper = document.getElementById("descriptionTitleWrapper");
+
+                isNeedDescriptionCheckbox.addEventListener("change", function () {
+                    if (this.checked) {
+                        descriptionTitleWrapper.classList.remove('d-none');
+                    } else {
+                        descriptionTitleWrapper.classList.add('d-none');
+                    }
+                });
+
+                function toggleDescriptionTitleWrapperVisibility() {
+                    if (isNeedDescriptionCheckbox.checked) {
+                        descriptionTitleWrapper.classList.remove('d-none');
+                    } else {
+                        descriptionTitleWrapper.classList.add('d-none');
+                    }
+                }
+
+                toggleDescriptionTitleWrapperVisibility();
+
+                $("#" + formId).on('submit', function (event) {
+
+                    event.preventDefault(); // Prevent the default submit action
+
+                    // Initialize the form validation before submitting
+                    initFormValidation(formId);
+
+                    // Check if the form is valid
+                    if ($(this).valid()) {
+                        // console.log('Form is valid, submitting...');
+                        this.submit(); // You can also use AJAX to submit the form here
+                    }
+                });
+
+            });
+
+            function initFormValidation(formId) {
+                $("#" + formId).validate({
+                    rules: {
+                        preferenceId: {
+                            required: true
+                        },
+                        title: {
+                            required: true
+                        }
+                    },
+                    messages: {
+                        title: {
+                            required: "The option field is required."
+                        }
+                    },
+                    errorElement: 'span',
+                    errorPlacement: function (error, element) {
+                        error.addClass('invalid-feedback');
+                        element.closest('.form-group').append(error);
+                    },
+                    highlight: function (element) {
+                        $(element).addClass('is-invalid');
+                    },
+                    unhighlight: function (element) {
+                        $(element).removeClass('is-invalid');
+                    }
+                });
+            }
+
+        </script>

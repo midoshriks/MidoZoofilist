@@ -1,0 +1,40 @@
+<div class="card-header">
+    <div class="d-flex justify-content-between">
+        <div class="card-title flex-1">
+            <h4>
+                <% if (section.icon) { %>
+                <a href="<%= section.icon %>" target="_blank">
+                    <img src="<%= section.icon %>" alt="Section Icon" class="img-size-32 mr-2">
+                </a>
+                <% } %>
+                <%= section.title %>
+            </h4>
+            <span class="f-size-008rem">
+                <%= section.subtitle %>
+            </span>
+        </div>
+        <div class="card-tools">
+            <span class="btn btn-tool btn-link">
+                #<%= section.order %>
+            </span>
+            <a href="#" class="ajax-modal-btn" data-link="<%= preferenceCreateLink %>">
+                <i data-toggle="tooltip" data-placement="top" title="Add preference to <%= section.title %>"
+                    class="fas fa-plus"></i>
+            </a>
+            <a href="#" class="ajax-modal-btn" data-link="<%= sectionEditLink %>">
+                <i data-toggle="tooltip" data-placement="top" title="Edit <%= section.title %>" class="fas fa-edit"></i>
+            </a>
+            <form action="<%= sectionDeleteLink %>" method="POST" class="data-form">
+                <button type="submit" class="confirm ajax-silent btn icon-delete" title="Destroy <%= section.title %>"
+                    data-toggle="tooltip" data-placement="top">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+            </form>
+            <% if (section.isActive) { %>
+                <span class="badge badge-success border">Active</span>
+                <% } else { %>
+                    <span class="badge badge-danger border">Inactive</span>
+                    <% } %>
+        </div>
+    </div>
+</div>

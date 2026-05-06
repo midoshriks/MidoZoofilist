@@ -1,0 +1,148 @@
+<!doctype html>
+<html class="no-js" lang="en">
+
+<%- include('partials/head.ejs') %>
+    <!--end::Head-->
+    <!--begin::Body-->
+
+    <body>
+        <!-- Google Tag Manager (noscript) -->
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PD5H72TH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+        <!-- End Google Tag Manager (noscript) -->
+        <!-- main-area -->
+         
+        <main class="fix">
+
+            <!--Preloader-->
+            
+            <!-- <div id="preloader">
+                <div id="loader" class="loader">
+                    <div class="loader-container">
+                        <div class="loader-icon"><img src="/assets/img/logo/logo.png" alt="Preloader"></div>
+                    </div>
+                </div>
+            </div>  -->
+           
+            <!--Preloader-end -->
+
+            <!-- Scroll-top -->
+            <button class="scroll__top scroll-to-target" data-target="html">
+                <i class="fas fa-angle-up"></i>
+            </button>
+            <!-- Scroll-top-end-->
+
+            <!--begin::Header-->
+            <%- include('partials/header.ejs') %>
+                <!--end::Header-->
+
+                <!--begin::Sidebar-->
+                <!--end::Sidebar-->
+
+
+                <!--begin::App Main-->
+                <!-- begin::Content Wrapper -->
+                <!-- end::Content Wrapper -->
+
+
+                <!-- begin::Main Content -->
+                <%- body %>
+                    <!-- end::Main Content -->
+                    <!--end::App Main-->
+        </main>
+        <!-- main-area-end -->
+
+        <!--begin::Footer-->
+        <%- include('partials/footer.ejs') %>
+            <!--end::Footer-->
+
+
+            <!--begin::Scripts-->
+            <%- include('partials/scripts.ejs') %>
+                <!--end::Scripts-->
+
+            <!-- App Bottom Banner -->
+            <div id="appBanner" class="app-banner">
+                <div class="banner-content">
+                    <span>Open the app for a faster experience 🚀</span>
+
+                    <div class="buttons">
+                        <!-- Open App Button -->
+                        <button id="btnOpenApp">
+                            <span class="loader-icon">
+                                <img src="/assets/img/logo/logo.png" alt="App Logo" style="width:18px; height:18px; margin-right:6px;">
+                            </span>
+                            Open App
+                        </button>
+
+                        <!-- Continue on Web Button -->
+                        <button id="btnCloseBanner">
+                            <img src="/assets/img/logo/google.png" alt="Google"
+                                style="width:18px; height:18px; margin-right:6px;">
+                            Continue on Web
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+            document.addEventListener("DOMContentLoaded", function () {
+
+                const playStore  = "https://play.google.com/store/apps/details?id=com.zoofilist.pspApp";
+                const appStore   = "https://apps.apple.com/us/app/zooflist-psp/id6747906780";
+                const appScreen  = "zooflist-psp://home";
+
+                const banner   = document.getElementById("appBanner");
+                const btnOpen  = document.getElementById("btnOpenApp");
+                const btnClose = document.getElementById("btnCloseBanner");
+
+                if (!banner || !btnOpen || !btnClose) return;
+
+                const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+                function isAndroid() {
+                    return /android/i.test(userAgent);
+                }
+
+                function isIOS() {
+                    return /iPad|iPhone|iPod/.test(userAgent) && !window.MSStream;
+                }
+
+                function isMobile() {
+                    return isAndroid() || isIOS();
+                }
+
+                // ====== يظهر كل مرة على الموبايل ======
+                if (isMobile()) {
+                    banner.style.display = "block";
+                    document.body.style.paddingBottom = "90px";
+                }
+
+                // ====== فتح التطبيق مع fallback للمتجر ======
+                function openApp() {
+
+                    let storeUrl = isAndroid() ? playStore : appStore;
+
+                    // نحاول نفتح التطبيق
+                    window.location.href = appScreen;
+
+                    // لو التطبيق مش متثبت يروح للمتجر بعد 1.5 ثانية
+                    setTimeout(function () {
+                        window.location.href = storeUrl;
+                    }, 1500);
+                }
+
+                function closeBanner() {
+                    banner.style.display = "none";
+                    document.body.style.paddingBottom = "0";
+                }
+
+                btnOpen.addEventListener("click", openApp);
+                btnClose.addEventListener("click", closeBanner);
+
+            });
+            </script>
+
+    </body>
+    <!--end::Body-->
+
+</html>

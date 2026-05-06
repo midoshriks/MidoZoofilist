@@ -1,0 +1,34 @@
+[environment]
+name = "production"
+baseUrl = "https://zoofilist-production-dashboard-14ce4a9db441.herokuapp.com/"
+
+[server]
+host = "localhost"
+port = 9000
+
+[database]
+username = "pq3zznz85l29tzsg"
+password = 'z8cloywgjubippe7'
+name='valz7dz4aswwj6t8'
+host = 'o3iyl77734b9n3tg.cbetxkdyhwsb.us-east-1.rds.amazonaws.com'
+url="mysql://pq3zznz85l29tzsg:z8cloywgjubippe7@o3iyl77734b9n3tg.cbetxkdyhwsb.us-east-1.rds.amazonaws.com:3306/valz7dz4aswwj6t8"
+
+[sequelize]
+debug=false
+
+[smtp]
+host="smtp.hostinger.com"
+port=587
+mail= "noreply@zoofilist.com"
+password = "San2026@q"
+from = "Zoofilist <noreply@zoofilist.com>"
+
+
+[storage]
+type="imageKit"
+
+[imageKit]
+publicKey="public_juRVrN5mY0P3pqEbtR6HwvEb3nY="
+privateKey="private_3XRzszn2ETvLdAtuyNj7Z/RPyOs="
+urlEndpoint="https://ik.imagekit.io/nijuxhsnp"
+folder="/dev_uploads"
